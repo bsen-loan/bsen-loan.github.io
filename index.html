@@ -1,0 +1,1519 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<title>기업과공동체 대출 약정서</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --ground:#F4F2EC;
+  --card:#FFFFFF;
+  --fill:#EDEAE2;
+  --text:#131820;
+  --quiet:#525C6B;
+  --faint:#8E99A8;
+  --key:#10406B;
+  --on-key:#FFFFFF;
+  --tint:#DFEAF4;
+  --tint-ink:#0D3760;
+  --teal:#0B5E59;
+  --teal-tint:#D9EEE9;
+  --red:#A9231B;
+  --amber:#7F5200;
+  --green:#0A6446;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#0E1116;
+    --card:#171C23;
+    --fill:rgb(255 255 255 / .07);
+    --text:#F1F4F8;
+    --quiet:#AEB7C5;
+    --faint:#7B8595;
+    --key:#7CB8E4;
+    --on-key:#06121C;
+    --tint:rgb(124 184 228 / .17);
+    --tint-ink:#A9D2EE;
+    --teal:#65CEC2;
+    --teal-tint:rgb(101 206 194 / .15);
+    --red:#F58B82;
+    --amber:#F0B95A;
+    --green:#5FD196;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--ground);color:var(--text);
+  font-family:Pretendard,"Pretendard Variable","Noto Sans CJK KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums;
+  word-break:keep-all;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent;
+}
+button{font:inherit;color:inherit}
+p{margin:0}
+h1,h2,h3{margin:0;text-wrap:balance}
+code{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;overflow-wrap:anywhere}
+.glyph{display:inline-block;width:20px;height:20px;flex:none;vertical-align:middle}
+
+.app{max-width:760px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px calc(52px + env(safe-area-inset-bottom));}
+@media (min-width:860px){ .app{max-width:1120px;padding-left:24px;padding-right:24px;} }
+
+.top{padding:4px 4px 10px;}
+.top h1{font-size:clamp(24px,6.4vw,30px);font-weight:800;letter-spacing:-.025em;line-height:1.18;}
+.top p{margin:6px 0 0;color:var(--quiet);font-size:14.5px;line-height:1.45;}
+
+.toolbar{display:flex;gap:8px;margin:8px 0 12px;}
+.toolbar .btn{flex:1 1 0;min-width:0;padding:0 10px;}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:0 16px;border:0;border-radius:14px;
+  background:var(--fill);color:var(--text);
+  font-size:15.5px;font-weight:700;letter-spacing:-.01em;line-height:1.3;
+  text-decoration:none;text-align:center;cursor:pointer;
+  transition:transform .12s ease-out;
+}
+.btn:active{transform:scale(.97);}
+.btn:focus-visible{outline:3px solid var(--key);outline-offset:2px;}
+.btn.primary{background:var(--key);color:var(--on-key);}
+.btn[disabled]{opacity:.55;pointer-events:none;}
+
+.note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--fill);color:var(--quiet);font-size:13px;line-height:1.5;margin:0 0 14px;}
+.note .glyph{margin-top:1px;width:18px;height:18px;color:var(--quiet);}
+.note b{color:var(--text);font-weight:700;}
+
+.layout{display:flex;flex-direction:column;gap:14px;}
+.col{display:flex;flex-direction:column;gap:14px;min-width:0;}
+@media (min-width:860px){
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start;}
+}
+
+.card{background:var(--card);border-radius:20px;padding:18px 16px;min-width:0;}
+@media (min-width:640px){ .card{padding:22px 20px;} }
+.card h2{font-size:19px;font-weight:800;letter-spacing:-.015em;line-height:1.3;}
+.card .sub{margin:6px 0 0;font-size:13.5px;color:var(--quiet);line-height:1.45;}
+.card .sub b{color:var(--text);font-weight:700;}
+
+.fields{display:flex;flex-direction:column;gap:14px;margin-top:16px;}
+.fields.nest{margin-top:0;}
+.f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0;}
+.field > label{font-size:13px;font-weight:700;color:var(--quiet);padding-left:2px;}
+.field .hint{margin:0;padding-left:2px;font-size:12.5px;line-height:1.45;color:var(--quiet);}
+.field .hint b{color:var(--text);font-weight:700;}
+.inp{
+  appearance:none;-webkit-appearance:none;width:100%;min-height:48px;margin:0;padding:0 14px;
+  border:0;border-radius:12px;background:var(--fill);color:var(--text);
+  font:inherit;font-size:16px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:0;
+}
+.inp::placeholder{color:var(--faint);font-weight:400;}
+.inp:focus{outline:2px solid var(--key);outline-offset:-2px;}
+.inp[type="date"]{display:block;line-height:46px;padding-right:10px;min-width:0;}
+.inp[type="date"]::-webkit-date-and-time-value{text-align:left;}
+.inp[type="date"]::-webkit-calendar-picker-indicator{opacity:.7;cursor:pointer;}
+
+.seg{display:flex;gap:8px;}
+.seg button{
+  flex:1 1 0;min-width:0;min-height:46px;padding:0 6px;border:0;border-radius:12px;
+  background:var(--fill);color:var(--text);font-size:15px;font-weight:700;cursor:pointer;
+  transition:transform .12s ease-out;
+}
+.seg button:active{transform:scale(.97);}
+.seg button[aria-pressed="true"]{background:var(--key);color:var(--on-key);}
+.seg button:focus-visible{outline:3px solid var(--key);outline-offset:2px;}
+
+/* 단일 선택 칩 (체크박스식) */
+.chips{display:flex;flex-wrap:wrap;gap:8px;}
+.chipgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
+.chip{
+  display:inline-flex;align-items:center;justify-content:flex-start;gap:7px;
+  min-height:44px;padding:0 12px 0 9px;border:0;border-radius:14px;
+  background:var(--fill);color:var(--text);
+  font-size:14.5px;font-weight:700;letter-spacing:-.01em;line-height:1.2;
+  cursor:pointer;text-align:left;transition:transform .12s ease-out,background .12s ease-out;
+}
+.chipgrid .chip{width:100%;justify-content:center;padding:0 6px;gap:5px;font-size:14px;}
+.chip:active{transform:scale(.97);}
+.chip:focus-visible{outline:3px solid var(--key);outline-offset:2px;}
+.chip .box{
+  width:20px;height:20px;flex:none;border-radius:6px;border:2px solid var(--faint);
+  display:inline-flex;align-items:center;justify-content:center;color:transparent;
+  transition:background .12s ease-out,border-color .12s ease-out;
+}
+.chip .box svg{width:14px;height:14px;display:block;}
+.chip[aria-pressed="true"]{background:var(--key);color:var(--on-key);}
+.chip[aria-pressed="true"] .box{background:var(--on-key);border-color:var(--on-key);color:var(--key);}
+
+/* 체크 한 줄 */
+.chk{position:relative;display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 2px;cursor:pointer;font-size:14.5px;font-weight:600;line-height:1.4;}
+.chk input{position:absolute;left:2px;top:10px;width:24px;height:24px;opacity:0;margin:0;cursor:pointer;}
+.chk .box{width:24px;height:24px;flex:none;border-radius:7px;border:2px solid var(--faint);display:inline-flex;align-items:center;justify-content:center;color:transparent;background:transparent;transition:background .12s ease-out,border-color .12s ease-out;}
+.chk .box svg{width:16px;height:16px;display:block;}
+.chk input:checked + .box{background:var(--key);border-color:var(--key);color:var(--on-key);}
+.chk input:focus-visible + .box{outline:3px solid var(--key);outline-offset:2px;}
+.chk .txt{min-width:0;flex:1 1 auto;}
+.chk .txt small{display:block;font-size:12.5px;font-weight:500;color:var(--quiet);line-height:1.4;}
+
+/* 주민등록번호 한 줄 */
+.rrn{display:flex;align-items:center;gap:8px;}
+.rrn .inp{flex:1 1 0;min-width:0;text-align:center;letter-spacing:.08em;}
+.rrn .dash{flex:none;font-weight:800;color:var(--quiet);}
+.rrn .btn{flex:none;min-height:48px;padding:0 12px;font-size:14px;}
+.rrn .btn[aria-pressed="true"]{background:var(--key);color:var(--on-key);}
+
+.mini-row{display:flex;gap:8px;align-items:stretch;}
+.mini-row .inp{flex:1 1 auto;min-width:0;}
+.mini-row .btn{flex:none;min-height:48px;padding:0 14px;font-size:14.5px;}
+
+.amount-out{margin:0;padding:0 2px;font-size:14px;line-height:1.45;color:var(--quiet);min-height:20px;}
+.amount-out.on{color:var(--text);}
+.amount-out.on b{color:var(--key);font-weight:800;font-size:15px;}
+
+.subhead{margin:18px 0 0;font-size:14.5px;font-weight:800;letter-spacing:-.01em;color:var(--text);}
+.subhead + .sub{margin-top:4px;}
+
+.count-row{display:flex;align-items:baseline;gap:6px;margin-top:16px;}
+.count-row b{font-size:36px;font-weight:800;letter-spacing:-.02em;line-height:1.05;}
+.count-row span{font-size:14.5px;font-weight:600;color:var(--quiet);}
+
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+.badge{display:inline-flex;align-items:baseline;gap:3px;padding:5px 10px;border-radius:999px;background:var(--fill);color:var(--quiet);font-size:13px;font-weight:600;line-height:1.3;white-space:nowrap;transition:background .15s ease-out,color .15s ease-out;}
+.badge b{font-weight:800;}
+.badge.on{background:var(--tint);color:var(--tint-ink);}
+
+.pglist{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:12px;}
+.pgrow{display:flex;gap:10px;align-items:flex-start;}
+.pgchip{flex:none;min-width:40px;height:26px;padding:0 6px;border-radius:8px;background:var(--fill);color:var(--quiet);font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;}
+.pt{flex:1 1 auto;min-width:0;}
+.pt-top{display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap;}
+.pt-top b{font-size:14.5px;font-weight:700;line-height:1.35;}
+.pt-top .cnt{margin-left:auto;font-size:12px;font-weight:700;color:var(--tint-ink);white-space:nowrap;}
+.pt p{margin:3px 0 0;font-size:12.5px;line-height:1.45;color:var(--quiet);}
+
+.chkgroup{margin-top:14px;}
+.chkgroup h3{font-size:14px;font-weight:800;}
+.chkgroup h3 span{margin-left:6px;font-size:12.5px;font-weight:600;color:var(--quiet);}
+.chklist{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;}
+.chkitem{display:flex;gap:8px;align-items:baseline;font-size:14px;line-height:1.4;}
+.chktag{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:24px;border-radius:8px;background:var(--fill);color:var(--quiet);font-size:12px;font-weight:800;}
+.chktag.sign{background:var(--tint);color:var(--tint-ink);}
+.chkitem .lbl{flex:1 1 auto;min-width:0;}
+.chkitem .pg{flex:none;color:var(--quiet);font-size:12.5px;font-weight:600;}
+
+.out{display:flex;flex-direction:column;gap:10px;margin-top:16px;}
+.status{margin:0;min-height:21px;font-size:14px;line-height:1.45;color:var(--quiet);}
+.status:empty{display:none;}
+.status.ok{color:var(--green);}
+.status.err{color:var(--red);}
+.result{padding:14px;border-radius:14px;background:var(--fill);}
+.result p{font-size:14px;line-height:1.45;}
+.result p b{font-size:15px;}
+.result .meta{display:block;margin-top:2px;font-size:12.5px;color:var(--quiet);}
+.result .btn{margin-top:10px;width:100%;}
+
+pre.json{margin:0;padding:12px;border-radius:12px;background:var(--card);font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.5;white-space:pre-wrap;word-break:break-all;color:var(--text);max-height:280px;overflow:auto;-webkit-user-select:text;user-select:text;cursor:text;}
+.jsonbox{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;background:var(--fill);}
+.json-cap{margin:0;font-size:13px;font-weight:700;color:var(--text);line-height:1.4;}
+
+.steps{list-style:none;counter-reset:st;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:11px;}
+.steps li{counter-increment:st;display:flex;gap:10px;font-size:14px;line-height:1.5;}
+.steps li::before{content:counter(st);flex:none;width:24px;height:24px;margin-top:1px;border-radius:999px;background:var(--fill);color:var(--quiet);font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;}
+.steps b{font-weight:700;}
+.split{margin-top:14px;padding:14px;border-radius:14px;background:var(--fill);display:flex;flex-direction:column;gap:8px;}
+.split p{font-size:13px;line-height:1.5;color:var(--quiet);}
+.split b{color:var(--text);font-weight:700;}
+.foot{margin:12px 2px 0;font-size:12.5px;line-height:1.5;color:var(--quiet);}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="glyph-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="glyph-alert-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.3" fill="currentColor"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="top">
+    <h1>기업과공동체 대출 약정서</h1>
+    <p>(사)기업과공동체 서민금융 — 고객 정보를 한 번 입력하면 통합 약정서 7쪽에 자동으로 들어가요.</p>
+  </header>
+
+  <div class="toolbar">
+    <button type="button" class="btn" id="btn-sample">예시 채우기 (홍길동)</button>
+    <button type="button" class="btn" id="btn-reset">초기화</button>
+  </div>
+
+  <div class="note" role="note">
+    <svg class="glyph" aria-hidden="true"><use href="#glyph-lock"></use></svg>
+    <p><b>입력값은 이 화면(메모리)에만 있고 어디에도 저장하지 않아요.</b> 창을 닫으면 바로 사라집니다. <b>주민등록번호</b>는 PDF에만 들어가며, JSON 복사 시 뒷자리는 자동 가려져요(XXXXXX-*******).</p>
+  </div>
+
+  <div class="layout">
+    <div class="col">
+      <!-- 고객 인적사항 -->
+      <section class="card" aria-labelledby="h-info">
+        <h2 id="h-info">고객 인적사항</h2>
+        <p class="sub">한 번만 입력하면 7쪽 <b>26곳</b>에 같은 값이 자동으로 들어가요. 개인사업자면 <b>+4곳</b>이 더 들어가요.</p>
+        <div class="fields">
+          <div class="field">
+            <label id="lb-entity">고객 유형</label>
+            <div class="seg" role="group" aria-labelledby="lb-entity">
+              <button type="button" data-entity="개인" aria-pressed="true">개인</button>
+              <button type="button" data-entity="개인사업자" aria-pressed="false">개인사업자</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-name">성명</label>
+            <input class="inp" id="f-name" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="홍길동">
+          </div>
+          <div class="field">
+            <label for="f-birth">생년월일 (달력)</label>
+            <input class="inp" id="f-birth" type="date" min="1900-01-01" max="2100-12-31" autocomplete="off">
+            <p class="hint">달력에서 고르면 주민등록번호 <b>앞 6자리</b>가 자동으로 맞춰져요.</p>
+          </div>
+          <div class="field">
+            <label for="f-rrn1">주민등록번호</label>
+            <div class="rrn">
+              <input class="inp" id="f-rrn1" type="text" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="앞 6자리" aria-label="주민등록번호 앞 6자리">
+              <span class="dash" aria-hidden="true">-</span>
+              <input class="inp" id="f-rrn2" type="password" inputmode="numeric" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="7" placeholder="뒷 7자리" aria-label="주민등록번호 뒷 7자리">
+              <button type="button" class="btn" id="btn-rrn-eye" aria-pressed="false" aria-label="주민등록번호 뒷자리 보기">보기</button>
+            </div>
+            <p class="hint">뒷 7자리는 화면에서 가려지고 <b>PDF에만 13자리(XXXXXX-XXXXXXX)</b>로 들어가요 — JSON에는 <b>XXXXXX-*******</b>로 가려져요. 비워 두면 생년월일이 대신 들어가요.</p>
+          </div>
+          <div class="field">
+            <label for="f-phone">연락처</label>
+            <input class="inp" id="f-phone" type="tel" inputmode="numeric" autocomplete="off" maxlength="13" placeholder="010-0000-0000">
+          </div>
+          <div class="field">
+            <label for="f-addr">주소 (도로명 + 상세)</label>
+            <input class="inp" id="f-addr" type="text" autocomplete="off" spellcheck="false" placeholder="부산광역시 동구 중앙대로 000, 1층">
+          </div>
+          <div class="fields nest" id="biz-fields" hidden>
+            <div class="field">
+              <label for="f-bizname">상호 (기업명)</label>
+              <input class="inp" id="f-bizname" type="text" autocomplete="off" spellcheck="false" placeholder="예: 주식회사 풀숲">
+            </div>
+            <div class="field">
+              <label for="f-bizno">사업자등록번호</label>
+              <input class="inp" id="f-bizno" type="text" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="000-00-00000">
+              <p class="hint">4쪽 채무이행각서의 <b>기업명 · 사업자등록번호</b>(표 + 하단)에 자동 기입돼요.</p>
+            </div>
+          </div>
+          <div class="field">
+            <label id="lb-bank">금융기관명</label>
+            <div class="chips" role="group" aria-labelledby="lb-bank" id="bank-chips"></div>
+            <div class="mini-row" id="bank-other-wrap" hidden>
+              <input class="inp" id="f-bank-other" type="text" autocomplete="off" placeholder="금융기관명 직접 입력 (예: 수협은행)" aria-label="금융기관명 직접 입력">
+            </div>
+            <p class="hint">고른 은행은 1쪽 <b>금융기관명</b>과 3쪽 CMS <b>출금계좌 금융기관</b>에 자동으로 들어가요.</p>
+          </div>
+          <div class="field">
+            <label for="f-acct">계좌번호</label>
+            <input class="inp" id="f-acct" type="text" inputmode="numeric" autocomplete="off" maxlength="30" placeholder="000-00-0000-000">
+            <p class="hint">하이픈은 있어도 없어도 됩니다.</p>
+          </div>
+          <div class="f2">
+            <div class="field">
+              <label for="f-holder">예금주</label>
+              <input class="inp" id="f-holder" type="text" autocomplete="off" placeholder="성명과 같으면 비워 두세요">
+            </div>
+            <div class="field">
+              <label for="f-relation">예금주와의 관계</label>
+              <input class="inp" id="f-relation" type="text" autocomplete="off" value="본인">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 대출 조건 -->
+      <section class="card" aria-labelledby="h-loan">
+        <h2 id="h-loan">대출 조건</h2>
+        <p class="sub">직원 입력 — <b>작성일 15곳 · 대출과목 · 대출금액 2곳</b>에 더해 <b>④ 대출기간 · ⑤ 대출이자율 · ⑦ 지연배상금률 · ⑧ 이자 계산방법 · ⑩ 상환방법</b>까지 1쪽 PDF에 자동 기입돼요.</p>
+        <div class="fields">
+          <div class="field">
+            <label id="lb-subject">대출과목</label>
+            <div class="seg" role="group" aria-labelledby="lb-subject">
+              <button type="button" data-subject="주거" aria-pressed="false">주거</button>
+              <button type="button" data-subject="의료" aria-pressed="false">의료</button>
+              <button type="button" data-subject="교육" aria-pressed="false">교육</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-amount">대출금액 (원)</label>
+            <input class="inp" id="f-amount" type="text" inputmode="numeric" autocomplete="off" maxlength="16" placeholder="예: 5,000,000">
+            <p class="amount-out" id="amount-out" aria-live="polite">금액을 입력하면 「금 ○○ 원정」 한글 금액이 자동으로 나와요.</p>
+          </div>
+          <div class="field">
+            <label for="f-date">작성일 (달력)</label>
+            <div class="mini-row">
+              <input class="inp" id="f-date" type="date" min="2000-01-01" max="2100-12-31" autocomplete="off">
+              <button type="button" class="btn" id="btn-today">오늘</button>
+            </div>
+          </div>
+
+          <h3 class="subhead">④ 대출기간</h3>
+          <div class="field">
+            <label id="lb-term">총 대출기간</label>
+            <div class="chips" role="group" aria-labelledby="lb-term" id="term-chips"></div>
+            <div class="mini-row" id="term-direct-wrap" hidden>
+              <input class="inp" id="f-term-months" type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="총 개월 수 (예: 18)" aria-label="총 대출기간 개월 수">
+            </div>
+            <p class="amount-out" id="term-out" aria-live="polite">기간을 고르면 「N년 N개월」로 바뀌어요.</p>
+          </div>
+          <div class="field">
+            <label class="chk">
+              <input type="checkbox" id="cb-start" checked>
+              <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#glyph-check"></use></svg></span>
+              <span class="txt">대출개시일 = 대출실행일<small>④ 「대출실행일을 개시일로 한다」에 체크돼요</small></span>
+            </label>
+          </div>
+          <div class="field">
+            <label id="lb-expiry">대출만료일</label>
+            <div class="seg" role="group" aria-labelledby="lb-expiry">
+              <button type="button" data-expiry="from_run" aria-pressed="true">실행일로부터 N년 N개월</button>
+              <button type="button" data-expiry="date" aria-pressed="false">기타 날짜 (달력)</button>
+            </div>
+            <div class="mini-row" id="expiry-date-wrap" hidden>
+              <input class="inp" id="f-expiry-date" type="date" min="1900-01-01" max="2100-12-31" aria-label="대출만료일 날짜">
+            </div>
+          </div>
+
+          <h3 class="subhead">⑤ 대출이자율</h3>
+          <div class="field">
+            <label id="lb-rate">금리 유형</label>
+            <div class="seg" role="group" aria-labelledby="lb-rate">
+              <button type="button" data-rate="고정" aria-pressed="false">고정금리</button>
+              <button type="button" data-rate="변동" aria-pressed="false">변동금리</button>
+            </div>
+          </div>
+          <div class="field" id="var3m-wrap" hidden>
+            <label class="chk">
+              <input type="checkbox" id="cb-var3m">
+              <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#glyph-check"></use></svg></span>
+              <span class="txt">3개월 단위 상환액 변동<small>⑤ 「변동금리 (3개월 단위 상환액 변동)」에 체크돼요</small></span>
+            </label>
+          </div>
+          <div class="f2">
+            <div class="field">
+              <label for="f-grace-rate">거치기간 중 연 (%)</label>
+              <input class="inp" id="f-grace-rate" type="text" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="예: 4.0">
+            </div>
+            <div class="field">
+              <label for="f-repay-rate">상환기간 중 연 (%)</label>
+              <input class="inp" id="f-repay-rate" type="text" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="예: 4.5">
+            </div>
+          </div>
+          <p class="hint">숫자를 적은 칸은 ⑤ 괄호 안에 들어가고, 그 앞 □에도 체크해요.</p>
+
+          <h3 class="subhead">⑩ 원금 및 이자의 상환방법</h3>
+          <div class="field">
+            <label id="lb-repay">상환방법</label>
+            <div class="chips" role="group" aria-labelledby="lb-repay" id="repay-chips"></div>
+          </div>
+          <div class="field" id="grace-wrap">
+            <label id="lb-grace">거치기간</label>
+            <div class="chipgrid" role="group" aria-labelledby="lb-grace" id="grace-chips"></div>
+            <div class="mini-row" id="grace-direct-wrap" hidden>
+              <input class="inp" id="f-grace-months" type="text" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="거치 개월 수 (13개월 이상)" aria-label="거치기간 개월 수">
+            </div>
+            <p class="hint">거치기간을 고르면 ⑩ 거치방법 칸에 체크되고, 위 ⑤ <b>거치기간 중 연 %</b>에 거치기간 금리를 적어 주세요.</p>
+          </div>
+
+          <h3 class="subhead">⑦⑧ 지연배상금률 · 이자 계산방법</h3>
+          <div class="field">
+            <label class="chk">
+              <input type="checkbox" id="cb-late" checked>
+              <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#glyph-check"></use></svg></span>
+              <span class="txt">⑦ 지연배상금률 「연 6.0%」 적용<small>1쪽 ⑦ 「□ 연 6.0%」에 체크돼요 (다르면 체크를 풀고 수기)</small></span>
+            </label>
+          </div>
+          <div class="field">
+            <label id="lb-calc">⑧ 이자 계산방법</label>
+            <div class="seg" role="group" aria-labelledby="lb-calc">
+              <button type="button" data-calc="일" aria-pressed="false">일단위</button>
+              <button type="button" data-calc="월" aria-pressed="false">월단위</button>
+            </div>
+            <p class="hint">지연배상금은 양식대로 일단위 계산이에요. 고른 쪽 □에 체크돼요.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="col">
+      <!-- 자동 연동 미리보기 -->
+      <section class="card" aria-labelledby="h-prev">
+        <h2 id="h-prev">자동 연동 미리보기</h2>
+        <p class="sub">입력한 값이 7쪽 PDF의 어디에 들어가는지 바로 보여줘요.</p>
+        <div class="count-row" aria-live="polite"><b id="cnt-now">0</b><span>/ 63칸 자동 기입</span></div>
+        <div class="badges" id="badges">
+          <span class="badge" data-b="name">이름 <b>10곳</b></span>
+          <span class="badge" data-b="birth">생년월일·주민번호 <b>2곳</b></span>
+          <span class="badge" data-b="phone">연락처 <b>5곳</b></span>
+          <span class="badge" data-b="addr">주소 <b>2곳</b></span>
+          <span class="badge" data-b="acct">계좌 <b>6곳</b></span>
+          <span class="badge" data-b="relation">관계 <b>1곳</b></span>
+          <span class="badge" data-b="date">작성일 <b>15곳</b></span>
+          <span class="badge" data-b="subject">대출과목 <b>1곳</b></span>
+          <span class="badge" data-b="amount">대출금액 <b>2곳</b></span>
+          <span class="badge" data-b="biz">사업자·하단번호 <b>4곳</b></span>
+          <span class="badge" data-b="term">대출기간 <b>5곳</b></span>
+          <span class="badge" data-b="rate">이자율 <b>6곳</b></span>
+          <span class="badge" data-b="late">지연배상금 <b>1곳</b></span>
+          <span class="badge" data-b="calc">이자계산 <b>1곳</b></span>
+          <span class="badge" data-b="repay">상환방법 <b>2곳</b></span>
+        </div>
+
+        <h3 class="subhead">쪽별 적용</h3>
+        <ul class="pglist">
+          <li class="pgrow"><span class="pgchip">1쪽</span><div class="pt"><div class="pt-top"><b>대출거래 약정서 1</b><span class="cnt" id="cnt-p1">자동 12 · 서명 1</span></div><p>성명 · 주민등록번호(생년월일) · 주소 · 계좌 3칸(은행·번호·예금주) · 작성일 · 대출과목 · 대출금액 2칸 · ④ 대출기간 · ⑤ 이자율 · ⑦ 지연배상금 · ⑧ 계산방법 · ⑩ 상환방법</p></div></li>
+          <li class="pgrow"><span class="pgchip">2쪽</span><div class="pt"><div class="pt-top"><b>대출거래 약정서 2</b><span class="cnt">자동 1</span></div><p>제4조 특약 「본 인」 성명</p></div></li>
+          <li class="pgrow"><span class="pgchip">3쪽</span><div class="pt"><div class="pt-top"><b>CMS 출금이체 신청서</b><span class="cnt">자동 13 · 동의 2 · 서명 1</span></div><p>신청인·예금주 이름 3칸 · 연락처 4칸 · 은행·계좌번호·관계 · 작성일</p></div></li>
+          <li class="pgrow"><span class="pgchip">4쪽</span><div class="pt"><div class="pt-top"><b>채무이행각서</b><span class="cnt" id="cnt-p4">자동 7 · 서명 1</span></div><p>대표자 성명 2칸 · 연락처 · 주소 · 작성일 · (개인사업자) 기업명·사업자등록번호 · 하단 기업(해당자) · 하단 사업자등록번호/주민등록번호</p></div></li>
+          <li class="pgrow"><span class="pgchip">5쪽</span><div class="pt"><div class="pt-top"><b>보험 가입동의서 1</b><span class="cnt">자동 7 · 확인 4</span></div><p>피보험자 성명 3칸 · 주민등록번호(생년월일) · 작성일</p></div></li>
+          <li class="pgrow"><span class="pgchip">6쪽</span><div class="pt"><div class="pt-top"><b>개인(신용)정보 동의서 1</b><span class="cnt">동의 2</span></div><p>자동 기입 없음 — 고객 동의만</p></div></li>
+          <li class="pgrow"><span class="pgchip">7쪽</span><div class="pt"><div class="pt-top"><b>개인(신용)정보 동의서 2</b><span class="cnt">자동 4 · 동의 3 · 서명 1</span></div><p>피보험자 성명 · 작성일</p></div></li>
+        </ul>
+
+        <h3 class="subhead">고객이 페이싸인에서 하는 일 — 15칸</h3>
+        <p class="sub">서명 4곳은 <b>매번 고객이 직접 서명</b>해요(사전 기입·대리 서명 없음). 동의·확인 11칸은 고객이 체크합니다.</p>
+        <div class="chkgroup">
+          <h3>서명 4곳<span>매번 직접</span></h3>
+          <ul class="chklist">
+            <li class="chkitem"><span class="chktag sign">서명</span><span class="lbl">본인(채무자) 서명</span><span class="pg">1쪽</span></li>
+            <li class="chkitem"><span class="chktag sign">서명</span><span class="lbl">CMS 신청인 서명</span><span class="pg">3쪽</span></li>
+            <li class="chkitem"><span class="chktag sign">서명</span><span class="lbl">채무이행각서 대표자 서명</span><span class="pg">4쪽</span></li>
+            <li class="chkitem"><span class="chktag sign">서명</span><span class="lbl">보험 피보험자 서명</span><span class="pg">7쪽</span></li>
+          </ul>
+        </div>
+        <div class="chkgroup">
+          <h3>동의·확인 11칸<span>고객이 체크</span></h3>
+          <ul class="chklist">
+            <li class="chkitem"><span class="chktag">동의</span><span class="lbl">CMS 개인정보 수집·이용 동의함</span><span class="pg">3쪽</span></li>
+            <li class="chkitem"><span class="chktag">동의</span><span class="lbl">CMS 개인정보 제3자 제공 동의함</span><span class="pg">3쪽</span></li>
+            <li class="chkitem"><span class="chktag">확인</span><span class="lbl">보험 1. 보험가입·보험수익자 지정 동의 확인</span><span class="pg">5쪽</span></li>
+            <li class="chkitem"><span class="chktag">확인</span><span class="lbl">보험 2. 보험가입에 관한 사항 확인</span><span class="pg">5쪽</span></li>
+            <li class="chkitem"><span class="chktag">확인</span><span class="lbl">보험 3. 보장내용에 관한 사항 확인</span><span class="pg">5쪽</span></li>
+            <li class="chkitem"><span class="chktag">확인</span><span class="lbl">보험 4. 단체구성에 관한 사항 확인</span><span class="pg">5쪽</span></li>
+            <li class="chkitem"><span class="chktag">동의</span><span class="lbl">개인(신용)정보 수집·이용 동의함</span><span class="pg">6쪽</span></li>
+            <li class="chkitem"><span class="chktag">동의</span><span class="lbl">개인(신용)정보 조회 동의함</span><span class="pg">6쪽</span></li>
+            <li class="chkitem"><span class="chktag">동의</span><span class="lbl">개인(신용)정보 제공 동의함</span><span class="pg">7쪽</span></li>
+            <li class="chkitem"><span class="chktag">동의</span><span class="lbl">질병·상해정보 처리 동의함</span><span class="pg">7쪽</span></li>
+            <li class="chkitem"><span class="chktag">동의</span><span class="lbl">고유식별정보 처리 동의함</span><span class="pg">7쪽</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 산출물 -->
+      <section class="card" aria-labelledby="h-out">
+        <h2 id="h-out">산출물</h2>
+        <p class="sub">PDF는 이 기기 안에서 만들어요 — 입력값을 서버로 보내지 않습니다.</p>
+        <div class="out">
+          <button type="button" class="btn primary" id="btn-pdf">7쪽 PDF 만들기 · 저장</button>
+          <p class="status" id="pdf-status" role="status" aria-live="polite"></p>
+          <div class="result" id="pdf-result" hidden>
+            <p><b>7쪽 PDF가 준비됐어요</b><span class="meta" id="pdf-meta"></span></p>
+            <a class="btn primary" id="pdf-dl" href="#" download="약정서.pdf">PDF 저장 · 공유</a>
+          </div>
+          <div class="f2">
+            <button type="button" class="btn" id="btn-view-autofill">기입 데이터 JSON 보기</button>
+            <button type="button" class="btn" id="btn-save-autofill">JSON 파일 저장</button>
+          </div>
+          <button type="button" class="btn" id="btn-view-paysign">페이싸인 발송용 JSON 보기</button>
+          <div class="jsonbox" id="json-panel" hidden>
+            <p class="json-cap" id="json-cap"></p>
+            <pre class="json" id="json-out" tabindex="0" aria-label="JSON 텍스트"></pre>
+            <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 보내는 순서 -->
+      <section class="card" aria-labelledby="h-guide">
+        <h2 id="h-guide">보내는 순서</h2>
+        <ol class="steps">
+          <li><div><b>7쪽 PDF 만들기</b> — 위 「7쪽 PDF 만들기」 → 「PDF 저장 · 공유」로 파일 저장. 서명 4곳은 비어 있어요.</div></li>
+          <li><div><b>페이싸인에 올리기</b> — <code>paysign documents create --pdf &lt;PDF&gt; --fields work/paysign_simplified_fields.json</code> (동의 11 + 서명 4)</div></li>
+          <li><div><b>견적 확인 → 발송</b> — 견적에 본인확인 <code>--verify-identity</code> 기본 포함. 발송은 포인트가 나가고 되돌릴 수 없어요.</div></li>
+          <li><div><b>서명 완료 후 30일 안에</b> — 서명본 PDF를 내려받아 백업하세요.</div></li>
+        </ol>
+        <div class="split">
+          <p><b>계약 체결</b> — 본인확인 전자서명 약정서. 서명 완료 후 30일 내 서명본 PDF 다운로드·백업 필수.</p>
+          <p><b>반환 청구·독촉 등 통지</b> — 공인전자문서 내용증명(paysign notices, 최대 3쪽 텍스트 전용)으로 분리해서 보냅니다.</p>
+        </div>
+        <p class="foot">양식: (사)기업과공동체 통합 대출거래 약정서(개인) 7쪽 — 대출거래 약정서(1–2쪽) · CMS 출금이체 신청서(3쪽) · 채무이행각서(4쪽) · 서민자립지원보험2 가입 동의서(5–7쪽).</p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- 자동 기입 좌표 (work/autofill_demo.py와 같은 값) ---------- */
+/* [쪽, x, y, w, h, 값] — 인적사항 26칸 ('rrn_or_birth' = 주민번호 13자리 있으면 그것, 없으면 생년월일) */
+var PREFILL = [
+  [1,140,153,90,24,'name'],[2,57,389,102,24,'name'],[4,217,259,97,35,'name'],[4,306,570,81,24,'name'],
+  [5,405,306,140,24,'name'],[5,201,777,87,26,'name'],[5,417,777,86,25,'name'],[7,280,772,164,34,'name'],
+  [3,418,674,60,24,'name'],[3,164,291,113,24,'name'],
+  [1,140,165.5,145,24,'rrn_or_birth'],[5,401,327,151,24,'rrn_or_birth'],
+  [4,399,258,104,35,'phone'],[3,162,271,121,24,'phone'],[3,415,271,121,24,'phone'],
+  [3,161,309,121,24,'phone'],[3,415,309,121,24,'phone'],
+  [1,140,178,305,24,'addr'],[4,214,296,292,21,'addr'],
+  [1,115,219,103,24,'bank'],[1,237,220,164,24,'acct'],[1,423,219,74,24,'holder'],
+  [3,161,252,121,24,'bank'],[3,415,253,121,24,'acct'],[3,165,233,113,24,'holder'],
+  [3,415,290,121,24,'relation']
+];
+/* 작성일 15칸: [쪽, 년(x,w), 월(x,w), 일(x,w), 기준선, 년 자릿수] */
+var DATE_ROWS = [
+  [1,[220,49],[283,23],[326,23],60.1,4],
+  [3,[199,53],[267,24],[305,24],676.8,4],
+  [4,[237,29],[290,22],[332,22],506.4,2],
+  [5,[243,21],[285,23],[330,23],726.7,2],
+  [7,[233,30],[283,30],[335,30],683.3,2]
+];
+var SUBJECT_CHECK = {'주거':[135.5,345.5],'의료':[213.5,345.5],'교육':[293.5,344.5]};
+var AMOUNT_K = {page:1,cx:352.0,base:363.3,maxw:132};
+var AMOUNT_D = {page:1,cx:352.0,base:378.3,maxw:132};
+
+/* 1쪽 대출조건 ④⑤⑦⑧⑩ — □ 중심 [cx,cy] / 괄호 자리 {cx,base,maxw} (PyMuPDF 1pt 측정) */
+var T = {
+  chkStart:       [182.7, 396.3],   // □ 대출실행일을 개시일로 한다
+  chkEndFromRun:  [400.2, 389.85],  // □ 대출실행일로부터 ( )년 ( )개월
+  endYears:       {cx:494.75, base:392.8, maxw:15},
+  endMonths:      {cx:531.0,  base:392.8, maxw:15},
+  chkEndDate:     [400.2, 402.8],   // □ 기타 : ( )년 ( )월 ( )일
+  endDateY:       {cx:457.15, base:405.8, maxw:33},
+  endDateM:       {cx:502.1,  base:405.8, maxw:15},
+  endDateD:       {cx:538.15, base:405.8, maxw:15},
+  chkFixed:       [117.0, 432.4],   // □ 고정금리
+  chkVariable:    [117.0, 451.55],  // □ 변동금리
+  chkVar3m:       [148.8, 471.2],   // □ 변동금리 (3개월 단위 상환액 변동)
+  chkGraceRate:   [336.85, 435.5],  // □ 거치기간 중 연 ( )%
+  graceRate:      {cx:438.15, base:438.5, maxw:29},
+  chkRepayRate:   [336.85, 448.55], // □ 상환기간 중 연 ( )%
+  repayRate:      {cx:438.15, base:451.6, maxw:29},
+  chkLate:        [117.0, 564.7],   // ⑦ □ 연 6.0%
+  chkDaily:       [150.35, 582.95], // ⑧ □일단위
+  chkMonthly:     [193.75, 582.95], // ⑧ □월단위
+  chkRepayPI:     [148.8, 658.1],   // ⑩ 상환방법 □ 원리금균등 분할상환
+  chkRepayP:      [363.85, 658.1],  // ⑩ 상환방법 □ 원금균등 분할상환
+  chkRepayBullet: [148.8, 671.15],  // ⑩ 상환방법 □ 만기일시(매월 이자, 만료일 원금 전액)
+  chkGracePI:     [148.8, 686.5],   // ⑩ 거치방법 □ ( )개월 후 원리금균등
+  gracePI:        {cx:249.95, base:689.5, maxw:24},
+  chkGraceP:      [148.8, 712.4],   // ⑩ 거치방법 □ ( )개월 후 원금균등
+  graceP:         {cx:249.9,  base:715.4, maxw:24},
+  chkGraceNone:   [148.8, 738.4]    // ⑩ 거치방법 □ 해당사항 없음
+};
+var CHECK_SIZE = 10.5;
+/* 4쪽 채무이행각서 — 개인사업자 기업명·사업자번호 / 하단 기업(해당자)·사업자등록번호 또는 주민등록번호 */
+var BIZ = {
+  p4Name:      {page:4, x:213, y:236.7, w:108, h:20},
+  p4BizNo:     {page:4, x:398, y:236.7, w:106, h:20},
+  p4NameLine:  {page:4, x:286, y:530.6, w:200, h:20},
+  p4NumberLine:{page:4, x:315, y:549.8, w:180, h:20}
+};
+
+/* 페이싸인 15칸 필드정의서 (work/paysign_simplified_fields.json 그대로) */
+var PAYSIGN_FIELDS = [
+  {"type":"signature","page":1,"x":272,"y":152,"w":57,"h":20,"required":true,"label":"본인(채무자) 서명"},
+  {"type":"signature","page":3,"x":481,"y":677,"w":47,"h":23,"required":true,"label":"CMS 신청인 서명"},
+  {"type":"signature","page":4,"x":406,"y":569,"w":46,"h":40,"required":true,"label":"채무이행각서 대표자 서명"},
+  {"type":"signature","page":7,"x":457,"y":769,"w":49,"h":40,"required":true,"label":"보험 피보험자 서명"},
+  {"type":"checkbox","page":3,"x":439,"y":440,"w":12,"h":17,"required":true,"label":"CMS 개인정보 수집·이용 동의함"},
+  {"type":"checkbox","page":3,"x":441,"y":591,"w":12,"h":17,"required":true,"label":"CMS 개인정보 제3자 제공 동의함"},
+  {"type":"checkbox","page":5,"x":305,"y":118,"w":12,"h":17,"required":true,"label":"보험 1. 보험가입·보험수익자 지정 동의 확인"},
+  {"type":"checkbox","page":5,"x":227,"y":258,"w":12,"h":17,"required":true,"label":"보험 2. 보험가입에 관한 사항 확인"},
+  {"type":"checkbox","page":5,"x":226,"y":473,"w":12,"h":17,"required":true,"label":"보험 3. 보장내용에 관한 사항 확인"},
+  {"type":"checkbox","page":5,"x":226,"y":598,"w":12,"h":17,"required":true,"label":"보험 4. 단체구성에 관한 사항 확인"},
+  {"type":"checkbox","page":6,"x":495,"y":253,"w":67,"h":44,"required":true,"label":"개인(신용)정보 수집·이용 동의함"},
+  {"type":"checkbox","page":6,"x":494,"y":611,"w":69,"h":61,"required":true,"label":"개인(신용)정보 조회 동의함"},
+  {"type":"checkbox","page":7,"x":495,"y":77,"w":67,"h":58,"required":true,"label":"개인(신용)정보 제공 동의함"},
+  {"type":"checkbox","page":7,"x":224,"y":604,"w":52,"h":33,"required":true,"label":"질병·상해정보 처리 동의함"},
+  {"type":"checkbox","page":7,"x":515,"y":603,"w":48,"h":38,"required":true,"label":"고유식별정보 처리 동의함"}
+];
+
+var BANK_FULL = {'국민':'국민은행','신한':'신한은행','우리':'우리은행','하나':'하나은행','NH농협':'NH농협은행','IBK기업':'IBK기업은행','부산':'부산은행','카카오뱅크':'카카오뱅크','토스뱅크':'토스뱅크','케이뱅크':'케이뱅크'};
+var BANK_CHIPS = [['국민','국민'],['신한','신한'],['우리','우리'],['하나','하나'],['NH농협','NH농협'],['IBK기업','IBK기업'],['부산','부산'],['카카오뱅크','카카오뱅크'],['토스뱅크','토스뱅크'],['케이뱅크','케이뱅크'],['기타','기타(직접입력)']];
+var TERM_CHIPS = [['6','6개월'],['12','12개월'],['24','24개월'],['36','36개월'],['60','60개월'],['direct','직접입력']];
+var GRACE_CHIPS = [['0','없음']];
+for (var gi = 1; gi <= 12; gi++) GRACE_CHIPS.push([String(gi), gi + '개월']);
+GRACE_CHIPS.push(['direct','직접입력']);
+var REPAY_CHIPS = [['원리금균등','원리금균등 분할상환'],['원금균등','원금균등 분할상환'],['만기일시','만기일시 상환']];
+var BADGE_MAX = {name:10,birth:2,phone:5,addr:2,acct:6,relation:1,date:15,subject:1,amount:2,biz:4,term:5,rate:6,late:1,calc:1,repay:2};
+var TOTAL_MAX = 63;
+
+/* ---------- 유틸 ---------- */
+function $(id){ return document.getElementById(id); }
+function digitsOnly(s){ return String(s == null ? '' : s).replace(/[^0-9]/g, ''); }
+function isValidDate(s){
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s || '')) return false;
+  var y = +s.slice(0,4), m = +s.slice(5,7), d = +s.slice(8,10);
+  if (y < 1900 || y > 2100 || m < 1 || m > 12 || d < 1 || d > 31) return false;
+  var dt = new Date(y, m - 1, d);
+  return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
+}
+function fmtPhone(s){
+  var d = digitsOnly(s).slice(0,11);
+  if (!d) return '';
+  if (/^01[016789]/.test(d)) {
+    if (d.length <= 3) return d;
+    if (d.length <= 7) return d.slice(0,3) + '-' + d.slice(3);
+    return d.slice(0,3) + '-' + d.slice(3,7) + '-' + d.slice(7);
+  }
+  if (d.length <= 3) return d;
+  if (d.length <= 6) return d.slice(0,3) + '-' + d.slice(3);
+  if (d.length <= 10) return d.slice(0,3) + '-' + d.slice(3,6) + '-' + d.slice(6);
+  return d.slice(0,3) + '-' + d.slice(3,7) + '-' + d.slice(7);
+}
+function fmtAmount(s){
+  var d = digitsOnly(s).slice(0,12);
+  if (!d) return '';
+  return d.replace(/^0+(?=\d)/, '').replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+function parseAmount(s){
+  var d = digitsOnly(s);
+  if (!d) return 0;
+  var n = parseInt(d, 10);
+  return (isFinite(n) && n > 0) ? n : 0;
+}
+function fmtBizNo(s){
+  var d = digitsOnly(s).slice(0,10);
+  if (d.length <= 3) return d;
+  if (d.length <= 5) return d.slice(0,3) + '-' + d.slice(3);
+  return d.slice(0,3) + '-' + d.slice(3,5) + '-' + d.slice(5);
+}
+function normRate(s){
+  var t = String(s == null ? '' : s).replace(/[^0-9.]/g, '');
+  if (!t) return '';
+  var f = parseFloat(t);
+  if (!isFinite(f) || f <= 0 || f > 100) return '';
+  return String(Math.round(f * 100) / 100);
+}
+var KD = '영일이삼사오육칠팔구', KU = ['','만','억','조','경'];
+function koreanAmount(n){
+  n = Math.floor(Number(n) || 0);
+  if (n <= 0) return '영';
+  var g = [];
+  while (n > 0) { g.push(n % 10000); n = Math.floor(n / 10000); }
+  var out = [];
+  for (var gi = g.length - 1; gi >= 0; gi--) {
+    var v = g[gi];
+    if (!v) continue;
+    var s = '', names = ['','십','백','천'];
+    for (var p = 3; p >= 0; p--) {
+      var d = Math.floor(v / Math.pow(10, p)) % 10;
+      if (!d) continue;
+      s += KD.charAt(d) + names[p];
+    }
+    out.push(s + KU[gi]);
+  }
+  return out.join(' ');
+}
+function todayIso(){
+  var d = new Date();
+  var mm = String(d.getMonth() + 1).padStart(2, '0');
+  var dd = String(d.getDate()).padStart(2, '0');
+  return d.getFullYear() + '-' + mm + '-' + dd;
+}
+function safeFilePart(s){
+  return String(s || '').replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 24) || '고객';
+}
+function val(id){ var el = $(id); return el ? String(el.value || '').trim() : ''; }
+function birthFromRrn6(s){
+  if (!/^\d{6}$/.test(s)) return '';
+  var yy = +s.slice(0,2), curYY = new Date().getFullYear() % 100;
+  var year = yy <= curYY ? 2000 + yy : 1900 + yy;
+  var iso = year + '-' + s.slice(2,4) + '-' + s.slice(4,6);
+  return isValidDate(iso) ? iso : '';
+}
+function rrn6FromBirth(s){
+  if (!isValidDate(s)) return '';
+  return s.slice(2,4) + s.slice(5,7) + s.slice(8,10);
+}
+
+/* ---------- 원소 ---------- */
+var elName = $('f-name'), elBirth = $('f-birth'), elRrn1 = $('f-rrn1'), elRrn2 = $('f-rrn2'),
+    elPhone = $('f-phone'), elAddr = $('f-addr'), elBankOther = $('f-bank-other'), elAcct = $('f-acct'),
+    elHolder = $('f-holder'), elRelation = $('f-relation'), elBizName = $('f-bizname'), elBizNo = $('f-bizno'),
+    elAmount = $('f-amount'), elDate = $('f-date'), elTermMonths = $('f-term-months'),
+    elExpiryDate = $('f-expiry-date'), elGraceRate = $('f-grace-rate'), elRepayRate = $('f-repay-rate'),
+    elGraceMonths = $('f-grace-months');
+var amountOut = $('amount-out'), termOut = $('term-out'), cntNow = $('cnt-now');
+var pdfStatus = $('pdf-status'), pdfResult = $('pdf-result'), pdfMeta = $('pdf-meta'), pdfDl = $('pdf-dl'), btnPdf = $('btn-pdf');
+var copyStatus = $('copy-status'), jsonPanel = $('json-panel'), jsonOut = $('json-out'), jsonCap = $('json-cap');
+var holderTouched = false;
+var pdfUrl = null;
+var currentJsonKind = '';
+
+/* ---------- 칩 그리기 ---------- */
+function buildChips(boxId, attr, items){
+  var box = $(boxId);
+  items.forEach(function(it){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip';
+    b.setAttribute(attr, it[0]); b.setAttribute('aria-pressed', 'false');
+    var bx = document.createElement('span');
+    bx.className = 'box'; bx.setAttribute('aria-hidden', 'true');
+    bx.innerHTML = '<svg viewBox="0 0 24 24"><use href="#glyph-check"></use></svg>';
+    b.appendChild(bx);
+    b.appendChild(document.createTextNode(it[1]));
+    box.appendChild(b);
+  });
+}
+buildChips('bank-chips', 'data-bank', BANK_CHIPS);
+buildChips('term-chips', 'data-term', TERM_CHIPS);
+buildChips('repay-chips', 'data-repay', REPAY_CHIPS);
+buildChips('grace-chips', 'data-grace', GRACE_CHIPS);
+
+/* ---------- 선택 상태 ---------- */
+var SEG_ATTRS = ['data-subject','data-rate','data-calc','data-entity','data-expiry'];
+var CHIP_ATTRS = ['data-bank','data-term','data-repay','data-grace'];
+function currentPressed(sel, attr){
+  var el = document.querySelector(sel + '[aria-pressed="true"]');
+  return el ? (el.getAttribute(attr) || '') : '';
+}
+function setPressed(sel, attr, value){
+  document.querySelectorAll(sel).forEach(function(b){
+    b.setAttribute('aria-pressed', b.getAttribute(attr) === value ? 'true' : 'false');
+  });
+}
+function syncVisibility(){
+  var entity = currentPressed('[data-entity]', 'data-entity') || '개인';
+  $('biz-fields').hidden = entity !== '개인사업자';
+  $('bank-other-wrap').hidden = currentPressed('[data-bank]', 'data-bank') !== '기타';
+  $('term-direct-wrap').hidden = currentPressed('[data-term]', 'data-term') !== 'direct';
+  $('expiry-date-wrap').hidden = (currentPressed('[data-expiry]', 'data-expiry') || 'from_run') !== 'date';
+  $('var3m-wrap').hidden = currentPressed('[data-rate]', 'data-rate') !== '변동';
+  $('grace-wrap').hidden = currentPressed('[data-repay]', 'data-repay') === '만기일시';
+  $('grace-direct-wrap').hidden = (currentPressed('[data-grace]', 'data-grace') || '0') !== 'direct';
+}
+
+/* ---------- 값 모으기 ---------- */
+function collect(){
+  var rawName = val('f-name');
+  var name = rawName.normalize ? rawName.normalize('NFC') : rawName;
+  var holder = val('f-holder');
+  if (!holder) holder = name;
+  var entity = currentPressed('[data-entity]', 'data-entity') || '개인';
+  var bankKey = currentPressed('[data-bank]', 'data-bank');
+  var bank = bankKey === '기타' ? val('f-bank-other') : (BANK_FULL[bankKey] || '');
+  var rrn1 = digitsOnly(val('f-rrn1')).slice(0,6);
+  var rrn2 = digitsOnly(val('f-rrn2')).slice(0,7);
+  var rrnFull = (rrn1.length === 6 && rrn2.length === 7) ? rrn1 + '-' + rrn2 : '';
+  var isBiz = entity === '개인사업자';
+  var bizName = isBiz ? val('f-bizname') : '';
+  var bizNo = isBiz ? fmtBizNo(val('f-bizno')) : '';
+  var amount = parseAmount(val('f-amount'));
+  var termSel = currentPressed('[data-term]', 'data-term');
+  var termMonths = termSel === 'direct' ? (parseInt(digitsOnly(val('f-term-months')), 10) || 0) : (parseInt(termSel, 10) || 0);
+  var termValid = termMonths >= 1 && termMonths <= 600;
+  var expiryMode = currentPressed('[data-expiry]', 'data-expiry') || 'from_run';
+  var rateType = currentPressed('[data-rate]', 'data-rate');
+  var repayMethod = currentPressed('[data-repay]', 'data-repay');
+  var graceSel = currentPressed('[data-grace]', 'data-grace') || '0';
+  var graceMonths = graceSel === 'direct' ? (parseInt(digitsOnly(val('f-grace-months')), 10) || 0) : (parseInt(graceSel, 10) || 0);
+  if (graceMonths < 1 || graceMonths > 120) graceMonths = 0;
+  if (repayMethod === '만기일시') graceMonths = 0;
+  var values = {
+    name: name,
+    birth: val('f-birth'),
+    rrn: rrnFull,
+    phone: val('f-phone'),
+    addr: val('f-addr'),
+    bank: bank,
+    acct: val('f-acct'),
+    holder: holder,
+    relation: val('f-relation') || '본인',
+    entity_type: entity,
+    business_name: bizName,
+    business_no: bizNo
+  };
+  var loan = {
+    subject: currentPressed('[data-subject]', 'data-subject'),
+    amount: amount,
+    amount_korean: amount > 0 ? koreanAmount(amount) : '',
+    date: val('f-date'),
+    term_months: termValid ? termMonths : 0,
+    start_equals_run: $('cb-start').checked,
+    expiry_mode: expiryMode,
+    expiry_date: expiryMode === 'date' ? val('f-expiry-date') : '',
+    rate_type: rateType,
+    variable_cycle_3m: (rateType === '변동' && $('cb-var3m').checked),
+    grace_rate: normRate(val('f-grace-rate')),
+    repay_rate: normRate(val('f-repay-rate')),
+    late_fee_6pct: $('cb-late').checked,
+    calc_unit: currentPressed('[data-calc]', 'data-calc'),
+    repay_method: repayMethod,
+    grace_months: graceMonths
+  };
+  return { values: values, loan: loan };
+}
+
+/* ---------- 1쪽 대출조건 체크·숫자 계획 (좌표 + 값) ---------- */
+function termFills(l){
+  var checks = [], texts = [];
+  function chk(g, c){ checks.push({g:g, c:c}); }
+  function txt(g, t, spec){ texts.push({g:g, t:t, cx:spec.cx, base:spec.base, maxw:spec.maxw}); }
+  // ④ 대출기간
+  if (l.start_equals_run) chk('term', T.chkStart);
+  if (l.expiry_mode === 'from_run' && l.term_months > 0) {
+    chk('term', T.chkEndFromRun);
+    txt('term', String(Math.floor(l.term_months / 12)), T.endYears);
+    txt('term', String(l.term_months % 12), T.endMonths);
+  } else if (l.expiry_mode === 'date' && isValidDate(l.expiry_date)) {
+    chk('term', T.chkEndDate);
+    txt('term', l.expiry_date.slice(0,4), T.endDateY);
+    txt('term', l.expiry_date.slice(5,7), T.endDateM);
+    txt('term', l.expiry_date.slice(8,10), T.endDateD);
+  }
+  // ⑤ 대출이자율
+  if (l.rate_type === '고정') chk('rate', T.chkFixed);
+  if (l.rate_type === '변동') {
+    chk('rate', T.chkVariable);
+    if (l.variable_cycle_3m) chk('rate', T.chkVar3m);
+  }
+  if (l.grace_rate !== '') { chk('rate', T.chkGraceRate); txt('rate', l.grace_rate, T.graceRate); }
+  if (l.repay_rate !== '') { chk('rate', T.chkRepayRate); txt('rate', l.repay_rate, T.repayRate); }
+  // ⑦ 지연배상금률
+  if (l.late_fee_6pct) chk('late', T.chkLate);
+  // ⑧ 이자 및 지연배상금 계산방법
+  if (l.calc_unit === '일') chk('calc', T.chkDaily);
+  else if (l.calc_unit === '월') chk('calc', T.chkMonthly);
+  // ⑩ 원금 및 이자의 상환방법
+  if (l.repay_method) {
+    var gm = l.grace_months;
+    if (l.repay_method === '만기일시') {
+      chk('repay', T.chkRepayBullet);
+      chk('repay', T.chkGraceNone);
+    } else if (!gm) {
+      chk('repay', l.repay_method === '원리금균등' ? T.chkRepayPI : T.chkRepayP);
+      chk('repay', T.chkGraceNone);
+    } else {
+      chk('repay', l.repay_method === '원리금균등' ? T.chkGracePI : T.chkGraceP);
+      txt('repay', String(gm), l.repay_method === '원리금균등' ? T.gracePI : T.graceP);
+    }
+  }
+  var per = {term:0, rate:0, late:0, calc:0, repay:0};
+  checks.forEach(function(c){ per[c.g]++; });
+  texts.forEach(function(t){ per[t.g]++; });
+  return {checks: checks, texts: texts, per: per, total: checks.length + texts.length};
+}
+
+function computePlan(c){
+  var v = c.values, l = c.loan;
+  var rrnComplete = /^\d{6}-\d{7}$/.test(v.rrn);
+  var birthOk = isValidDate(v.birth) || rrnComplete;
+  var isBiz = v.entity_type === '개인사업자';
+  var bizNoOk = /^\d{3}-\d{2}-\d{5}$/.test(v.business_no);
+  var tf = termFills(l);
+  var counts = {
+    name: v.name ? 10 : 0,
+    birth: birthOk ? 2 : 0,
+    phone: v.phone ? 5 : 0,
+    addr: v.addr ? 2 : 0,
+    acct: (v.bank && v.acct && v.holder) ? 6 : 0,
+    relation: v.relation ? 1 : 0,
+    date: isValidDate(l.date) ? 15 : 0,
+    subject: l.subject ? 1 : 0,
+    amount: l.amount > 0 ? 2 : 0,
+    biz: isBiz ? ((v.business_name ? 2 : 0) + (bizNoOk ? 2 : (rrnComplete ? 1 : 0))) : (rrnComplete ? 1 : 0),
+    term: tf.per.term, rate: tf.per.rate, late: tf.per.late, calc: tf.per.calc, repay: tf.per.repay
+  };
+  var total = 0;
+  Object.keys(counts).forEach(function(k){ total += counts[k]; });
+  return {counts: counts, total: total, per: tf.per, fills: tf, rrnComplete: rrnComplete, bizNoOk: bizNoOk, isBiz: isBiz};
+}
+
+/* ---------- JSON (주민번호 뒷자리는 항상 마스킹) ---------- */
+function maskRrn(rrn){ return rrn ? 'XXXXXX-*******' : ''; }
+function autofillPayload(){
+  var c = collect();
+  return {
+    kind: 'kigong-loan-autofill',
+    version: 2,
+    values: {
+      name: c.values.name,
+      birth: c.values.birth,
+      rrn: maskRrn(c.values.rrn),
+      phone: c.values.phone,
+      addr: c.values.addr,
+      bank: c.values.bank,
+      acct: c.values.acct,
+      holder: c.values.holder,
+      relation: c.values.relation,
+      entity_type: c.values.entity_type,
+      business_name: c.values.business_name,
+      business_no: c.values.business_no
+    },
+    loan: c.loan,
+    redaction_note: '주민등록번호 뒷자리는 보안상 마스킹(XXXXXX-*******)되어 JSON에 담기지 않아요. PDF에만 정식 13자리로 들어갑니다.'
+  };
+}
+
+function paysignPayload(){
+  var c = collect(), v = c.values, l = c.loan;
+  var phoneDigits = digitsOnly(v.phone);
+  var safeV = {};
+  Object.keys(v).forEach(function(k){ safeV[k] = v[k]; });
+  safeV.rrn = maskRrn(v.rrn);
+  var cmds = [
+    'paysign documents create --title "(사)기업과공동체 통합 대출거래 약정서 - ' + v.name + '" --pdf <자동기입 7쪽 PDF 경로> --fields work/paysign_simplified_fields.json',
+    'paysign documents quote <문서ID> --name "' + v.name + '" --delivery alimtalk --phone ' + phoneDigits + ' --verify-identity',
+    'paysign documents send <문서ID> --quote-token <견적토큰>'
+  ];
+  return {
+    schema: 'kigong-loan-paysign-v1',
+    verify_identity: true,
+    values: safeV,
+    loan: l,
+    fields: PAYSIGN_FIELDS,
+    next_commands: cmds,
+    send_note: '본인확인(--verify-identity) 기본값. 발송은 포인트가 나가고 되돌릴 수 없으므로 견적·확인 뒤에만 실행. 서명 4곳은 고객이 페이싸인에서 직접 서명(사전 기입 없음).',
+    lifecycle: {
+      contract: '계약 체결 — 본인확인 전자서명 약정서. 서명 완료 후 30일 내 서명본 PDF 다운로드·백업 필수.',
+      notice: '반환 청구·독촉 등 통지 — 공인전자문서 내용증명(paysign notices, 최대 3쪽 텍스트 전용)으로 분리.'
+    }
+  };
+}
+
+/* ---------- 미리보기 ---------- */
+function update(){
+  var c = collect();
+  var plan = computePlan(c);
+  document.querySelectorAll('#badges .badge').forEach(function(el){
+    var k = el.getAttribute('data-b');
+    var n = plan.counts[k] || 0;
+    var on = n > 0;
+    el.classList.toggle('on', on);
+    var b = el.querySelector('b');
+    if (b) b.textContent = (on ? n : (BADGE_MAX[k] || 0)) + '곳';
+  });
+  cntNow.textContent = String(plan.total);
+  var p1 = 12 + plan.per.term + plan.per.rate + plan.per.late + plan.per.calc + plan.per.repay;
+  $('cnt-p1').textContent = '자동 ' + p1 + ' · 서명 1';
+  $('cnt-p4').textContent = '자동 ' + (7 + plan.counts.biz) + ' · 서명 1';
+
+  var amt = c.loan.amount;
+  if (amt > 0) {
+    amountOut.classList.add('on');
+    amountOut.textContent = '';
+    amountOut.appendChild(document.createTextNode('금 '));
+    var b = document.createElement('b');
+    b.textContent = koreanAmount(amt);
+    amountOut.appendChild(b);
+    amountOut.appendChild(document.createTextNode(' 원정 · ₩ ' + amt.toLocaleString('en-US')));
+  } else {
+    amountOut.classList.remove('on');
+    amountOut.textContent = '금액을 입력하면 「금 ○○ 원정」 한글 금액이 자동으로 나와요.';
+  }
+
+  var tm = c.loan.term_months;
+  if (tm > 0) {
+    termOut.classList.add('on');
+    termOut.textContent = '';
+    var tb = document.createElement('b');
+    tb.textContent = Math.floor(tm / 12) + '년 ' + (tm % 12) + '개월';
+    termOut.appendChild(tb);
+    termOut.appendChild(document.createTextNode(' (' + tm + '개월)' + (c.loan.expiry_mode === 'from_run' ? ' — ④ 만료일 「대출실행일로부터」에 기입' : ' — 만료일은 달력 날짜로 기입')));
+  } else {
+    termOut.classList.remove('on');
+    termOut.textContent = '기간을 고르면 「N년 N개월」로 바뀌어요.';
+  }
+
+  if (!jsonPanel.hidden && currentJsonKind) renderJsonPanel(currentJsonKind, true);
+}
+
+function renderJsonPanel(kind, keepStatus){
+  currentJsonKind = kind;
+  var obj = kind === 'paysign' ? paysignPayload() : autofillPayload();
+  jsonOut.textContent = JSON.stringify(obj, null, 2);
+  jsonCap.textContent = kind === 'paysign'
+    ? '페이싸인 발송용 JSON — 15칸 fields · verify_identity: true 포함 · 주민번호 뒷자리는 마스킹'
+    : '기입 데이터 JSON — work/autofill_demo.py --data 에 넣는 값 · 주민번호 뒷자리는 마스킹됨';
+  if (!keepStatus) {
+    setCopyStatus('', '상자를 탭하면 전체가 선택돼요. 길게 눌러 「복사」를 누르세요. (주민번호 뒷자리는 가려져 있어요)');
+  }
+}
+
+function hideJsonPanel(){
+  jsonPanel.hidden = true;
+  currentJsonKind = '';
+  jsonOut.textContent = '';
+  setCopyStatus('', '');
+}
+
+function invalidatePdf(msg){
+  if (pdfUrl) { try { URL.revokeObjectURL(pdfUrl); } catch (_) {} pdfUrl = null; }
+  pdfResult.hidden = true;
+  pdfDl.setAttribute('href', '#');
+  if (msg) { pdfStatus.className = 'status'; pdfStatus.textContent = msg; }
+}
+
+function setPdfStatus(kind, text){
+  pdfStatus.className = 'status' + (kind ? ' ' + kind : '');
+  pdfStatus.textContent = text || '';
+}
+function setCopyStatus(kind, text){
+  copyStatus.className = 'status' + (kind ? ' ' + kind : '');
+  copyStatus.textContent = text || '';
+}
+
+function refresh(){
+  update();
+  if (!pdfResult.hidden) invalidatePdf('입력값이 바뀌었어요 — PDF를 다시 만들어 주세요.');
+}
+
+/* ---------- 입력 포맷 ---------- */
+function sanitizeInp(el, fn){
+  var v = fn(el.value);
+  if (el.value !== v) el.value = v;
+}
+function onBirthInput(){
+  var b = elBirth.value;
+  if (isValidDate(b)) {
+    var six = rrn6FromBirth(b);
+    if (elRrn1.value !== six) elRrn1.value = six;
+  }
+  refresh();
+}
+function onRrn1Input(){
+  sanitizeInp(elRrn1, function(s){ return digitsOnly(s).slice(0,6); });
+  if (elRrn1.value.length === 6) {
+    var b = birthFromRrn6(elRrn1.value);
+    if (b && elBirth.value !== b) elBirth.value = b;
+  }
+  refresh();
+}
+function onRrn2Input(){
+  sanitizeInp(elRrn2, function(s){ return digitsOnly(s).slice(0,7); });
+  refresh();
+}
+function onPhoneInput(){
+  sanitizeInp(elPhone, fmtPhone);
+  refresh();
+}
+function onAmountInput(){
+  sanitizeInp(elAmount, fmtAmount);
+  refresh();
+}
+function onBizNoInput(){
+  sanitizeInp(elBizNo, fmtBizNo);
+  refresh();
+}
+function onDigitsInput(el, maxlen){
+  sanitizeInp(el, function(s){ return digitsOnly(s).slice(0, maxlen); });
+  refresh();
+}
+function onRateInput(el){
+  sanitizeInp(el, function(s){ return String(s || '').replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1').slice(0,6); });
+  refresh();
+}
+function onDateInput(){ refresh(); }
+function onNameInput(){
+  if (!holderTouched) {
+    elHolder.value = elName.value.trim();
+  }
+  refresh();
+}
+
+/* ---------- 선택 버튼 ---------- */
+document.querySelectorAll('[data-subject],[data-rate],[data-calc],[data-entity],[data-expiry]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var attr = SEG_ATTRS.filter(function(a){ return b.hasAttribute(a); })[0];
+    if (!attr) return;
+    var cur = b.getAttribute('aria-pressed') === 'true';
+    if (cur && (attr === 'data-expiry' || attr === 'data-entity')) return;   // 항상 하나는 선택
+    setPressed('[' + attr + ']', attr, cur ? '' : b.getAttribute(attr));
+    if (attr === 'data-rate' && currentPressed('[data-rate]', 'data-rate') !== '변동') $('cb-var3m').checked = false;
+    syncVisibility();
+    refresh();
+  });
+});
+document.querySelectorAll('.chip').forEach(function(chip){
+  chip.addEventListener('click', function(){
+    var attr = CHIP_ATTRS.filter(function(a){ return chip.hasAttribute(a); })[0];
+    if (!attr) return;
+    var cur = chip.getAttribute('aria-pressed') === 'true';
+    setPressed('[' + attr + ']', attr, cur ? '' : chip.getAttribute(attr));
+    syncVisibility();
+    refresh();
+  });
+});
+document.querySelectorAll('input[type="checkbox"]').forEach(function(cb){
+  cb.addEventListener('change', refresh);
+});
+
+function setChip(attr, value){
+  setPressed('[' + attr + ']', attr, value);
+}
+function setEntity(entity){ setPressed('[data-entity]', 'data-entity', entity); }
+function setExpiry(mode){ setPressed('[data-expiry]', 'data-expiry', mode); }
+function setRate(type){ setPressed('[data-rate]', 'data-rate', type); }
+function setCalc(unit){ setPressed('[data-calc]', 'data-calc', unit); }
+function setSubject(s){ setPressed('[data-subject]', 'data-subject', s); }
+function setChipOn(attr, value){ setPressed('[' + attr + ']', attr, value); }
+
+/* ---------- 버튼 ---------- */
+$('btn-sample').addEventListener('click', function(){
+  setEntity('개인');
+  elName.value = '홍길동';
+  elBirth.value = '1990-01-01';
+  elRrn1.value = '900101';
+  elRrn2.value = '0000000';
+  elRrn2.type = 'password';
+  $('btn-rrn-eye').textContent = '보기';
+  $('btn-rrn-eye').setAttribute('aria-pressed', 'false');
+  elPhone.value = '010-0000-0000';
+  elAddr.value = '부산광역시 동구 중앙대로 000, 1층';
+  elBizName.value = '';
+  elBizNo.value = '';
+  setChipOn('data-bank', '국민');
+  elBankOther.value = '';
+  elAcct.value = '000-00-0000-000';
+  holderTouched = false;
+  elHolder.value = '홍길동';
+  elRelation.value = '본인';
+  elAmount.value = '5,000,000';
+  elDate.value = todayIso();
+  setSubject('주거');
+  setChipOn('data-term', '12');
+  elTermMonths.value = '';
+  $('cb-start').checked = true;
+  setExpiry('from_run');
+  elExpiryDate.value = '';
+  setRate('고정');
+  $('cb-var3m').checked = false;
+  elGraceRate.value = '';
+  elRepayRate.value = '4.5';
+  setChipOn('data-repay', '원리금균등');
+  setChipOn('data-grace', '0');
+  elGraceMonths.value = '';
+  $('cb-late').checked = true;
+  setCalc('일');
+  syncVisibility();
+  invalidatePdf('');
+  hideJsonPanel();
+  update();
+});
+
+$('btn-reset').addEventListener('click', function(){
+  [elName, elBirth, elRrn1, elRrn2, elPhone, elAddr, elBizName, elBizNo, elBankOther, elAcct, elHolder,
+   elAmount, elTermMonths, elExpiryDate, elGraceRate, elRepayRate, elGraceMonths].forEach(function(el){ el.value = ''; });
+  elRrn2.type = 'password';
+  $('btn-rrn-eye').textContent = '보기';
+  $('btn-rrn-eye').setAttribute('aria-pressed', 'false');
+  elRelation.value = '본인';
+  elDate.value = todayIso();
+  holderTouched = false;
+  setEntity('개인');
+  setSubject('');
+  setChipOn('data-bank', '');
+  setChipOn('data-term', '');
+  setChipOn('data-repay', '');
+  setChipOn('data-grace', '0');
+  setExpiry('from_run');
+  setRate('');
+  setCalc('');
+  $('cb-start').checked = true;
+  $('cb-var3m').checked = false;
+  $('cb-late').checked = true;
+  syncVisibility();
+  invalidatePdf('');
+  hideJsonPanel();
+  update();
+});
+
+$('btn-today').addEventListener('click', function(){
+  elDate.value = todayIso();
+  refresh();
+});
+
+$('btn-rrn-eye').addEventListener('click', function(){
+  var showing = elRrn2.type === 'text';
+  elRrn2.type = showing ? 'password' : 'text';
+  this.textContent = showing ? '보기' : '숨기기';
+  this.setAttribute('aria-pressed', showing ? 'false' : 'true');
+  this.setAttribute('aria-label', showing ? '주민등록번호 뒷자리 보기' : '주민등록번호 뒷자리 숨기기');
+});
+
+elName.addEventListener('input', onNameInput);
+elBirth.addEventListener('input', onBirthInput);
+elBirth.addEventListener('change', onBirthInput);
+elRrn1.addEventListener('input', onRrn1Input);
+elRrn2.addEventListener('input', onRrn2Input);
+elPhone.addEventListener('input', onPhoneInput);
+elAmount.addEventListener('input', onAmountInput);
+elBizNo.addEventListener('input', onBizNoInput);
+elTermMonths.addEventListener('input', function(){ onDigitsInput(elTermMonths, 4); });
+elGraceMonths.addEventListener('input', function(){ onDigitsInput(elGraceMonths, 3); });
+elGraceRate.addEventListener('input', function(){ onRateInput(elGraceRate); });
+elRepayRate.addEventListener('input', function(){ onRateInput(elRepayRate); });
+elDate.addEventListener('input', onDateInput);
+elDate.addEventListener('change', onDateInput);
+elExpiryDate.addEventListener('input', refresh);
+elExpiryDate.addEventListener('change', refresh);
+elHolder.addEventListener('input', function(){ holderTouched = true; refresh(); });
+[elAddr, elBankOther, elAcct, elRelation, elBizName].forEach(function(el){
+  el.addEventListener('input', refresh);
+});
+
+/* ---------- PDF 엔진 (필요할 때만 불러옴) ---------- */
+var ENGINE_SRC = ['pdf-lib.min.js','fontkit.umd.min.js','kigong-base-pdf.js','kigong-font.js'];
+var enginePromise = null;
+function loadScriptOnce(src){
+  return new Promise(function(res, rej){
+    var s = document.createElement('script');
+    s.src = src;
+    s.async = false;
+    s.onload = function(){ res(); };
+    s.onerror = function(){ rej(new Error('불러오지 못했어요: ' + src)); };
+    document.head.appendChild(s);
+  });
+}
+function ensureEngine(){
+  if (enginePromise) return enginePromise;
+  enginePromise = (function(){
+    return (async function(){
+      if (!window.PDFLib) await loadScriptOnce(ENGINE_SRC[0]);
+      if (!window.fontkit) await loadScriptOnce(ENGINE_SRC[1]);
+      if (!window.__KIGONG_BASE_PDF) await loadScriptOnce(ENGINE_SRC[2]);
+      if (!window.__KIGONG_FONT_GZ) await loadScriptOnce(ENGINE_SRC[3]);
+    })();
+  })();
+  enginePromise.catch(function(){ enginePromise = null; });
+  return enginePromise;
+}
+function b64ToBytes(b64){
+  var bin = atob(b64), len = bin.length, u = new Uint8Array(len);
+  for (var i = 0; i < len; i++) u[i] = bin.charCodeAt(i);
+  return u;
+}
+async function gunzipBytes(b64){
+  var bytes = b64ToBytes(b64);
+  if (typeof DecompressionStream === 'undefined') {
+    var e = new Error('no-decompress'); e.code = 'no-decompress'; throw e;
+  }
+  var ds = new DecompressionStream('gzip');
+  var ab = await new Response(new Blob([bytes]).stream().pipeThrough(ds)).arrayBuffer();
+  return new Uint8Array(ab);
+}
+function prefValue(v, key){
+  if (key === 'rrn_or_birth') return /^\d{6}-\d{7}$/.test(v.rrn) ? v.rrn : v.birth;
+  return v[key];
+}
+
+async function buildPdf(c){
+  await ensureEngine();
+  var PDFLib = window.PDFLib, fk = window.fontkit;
+  var v = c.values, l = c.loan;
+  var plan = computePlan(c);
+  var doc = await PDFLib.PDFDocument.load(b64ToBytes(window.__KIGONG_BASE_PDF));
+  doc.registerFontkit(fk);
+  var fontBytes = await gunzipBytes(window.__KIGONG_FONT_GZ);
+
+  var kAmt = l.amount > 0 ? koreanAmount(l.amount) : '';
+  var textToCheck = [prefValue(v, 'rrn_or_birth'), v.name, v.phone, v.addr, v.bank, v.acct, v.holder, v.relation,
+                     v.business_name, v.business_no, l.subject, kAmt, l.amount > 0 ? l.amount.toLocaleString('en-US') : '',
+                     l.grace_rate, l.repay_rate].join('');
+  var fkFont = fk.create(fontBytes);
+  var missing = [];
+  for (var ch of textToCheck) {
+    if (!ch.trim()) continue;
+    if (!fkFont.hasGlyphForCodePoint(ch.codePointAt(0)) && missing.indexOf(ch) === -1) missing.push(ch);
+  }
+  if (missing.length) {
+    var me = new Error('missing-glyph'); me.code = 'missing-glyph'; me.chars = missing; throw me;
+  }
+
+  var font = await doc.embedFont(fontBytes, { subset: false });
+  var INK = PDFLib.rgb(0.05, 0.05, 0.45);
+  var filled = 0;
+
+  function put(pageIdx, x, y, w, h, text, size0){
+    text = String(text == null ? '' : text).trim();
+    if (!text) return;
+    var size = size0;
+    while (size > 5 && font.widthOfTextAtSize(text, size) > w - 4) size -= 0.5;
+    var base = y + h - Math.max(5, (h - size) / 2 + 1);
+    var page = doc.getPage(pageIdx);
+    page.drawText(text, { x: x + 2, y: page.getSize().height - base, size: size, font: font, color: INK });
+    filled++;
+  }
+  function putCenter(pageIdx, cx, base, text, size0, maxw){
+    text = String(text == null ? '' : text).trim();
+    if (!text) return;
+    var size = size0;
+    if (maxw) { while (size > 5 && font.widthOfTextAtSize(text, size) > maxw) size -= 0.5; }
+    var tw = font.widthOfTextAtSize(text, size);
+    var page = doc.getPage(pageIdx);
+    page.drawText(text, { x: cx - tw / 2, y: page.getSize().height - base, size: size, font: font, color: INK });
+    filled++;
+  }
+
+  PREFILL.forEach(function(p){ put(p[0] - 1, p[1], p[2], p[3], p[4], prefValue(v, p[5]), 10.5); });
+
+  if (isValidDate(l.date)) {
+    var yyyy = l.date.slice(0,4), mm = l.date.slice(5,7), dd = l.date.slice(8,10);
+    DATE_ROWS.forEach(function(row){
+      var pg = row[0], yb = row[1], mb = row[2], db = row[3], base = row[4], ydig = row[5];
+      var yr = ydig === 4 ? yyyy : yyyy.slice(2);
+      putCenter(pg - 1, yb[0] + yb[1] / 2, base, yr, 10, yb[1]);
+      putCenter(pg - 1, mb[0] + mb[1] / 2, base, mm, 10, mb[1]);
+      putCenter(pg - 1, db[0] + db[1] / 2, base, dd, 10, db[1]);
+    });
+  }
+  if (SUBJECT_CHECK[l.subject]) {
+    var sc = SUBJECT_CHECK[l.subject];
+    putCenter(0, sc[0], sc[1] + CHECK_SIZE * 0.36, '✓', CHECK_SIZE, null);
+  }
+  if (l.amount > 0) {
+    putCenter(AMOUNT_K.page - 1, AMOUNT_K.cx, AMOUNT_K.base, kAmt, 10, AMOUNT_K.maxw);
+    putCenter(AMOUNT_D.page - 1, AMOUNT_D.cx, AMOUNT_D.base, l.amount.toLocaleString('en-US'), 10, AMOUNT_D.maxw);
+  }
+
+  // 1쪽 ④⑤⑦⑧⑩ 대출조건 체크 · 숫자
+  plan.fills.checks.forEach(function(c0){
+    putCenter(0, c0.c[0], c0.c[1] + CHECK_SIZE * 0.36, '✓', CHECK_SIZE, null);
+  });
+  plan.fills.texts.forEach(function(t){
+    putCenter(0, t.cx, t.base, t.t, 10, t.maxw);
+  });
+
+  // 4쪽 채무이행각서 — 개인사업자 기업명·사업자등록번호 / 하단 번호 칸
+  if (plan.isBiz) {
+    if (v.business_name) {
+      put(BIZ.p4Name.page - 1, BIZ.p4Name.x, BIZ.p4Name.y, BIZ.p4Name.w, BIZ.p4Name.h, v.business_name, 10.5);
+      put(BIZ.p4NameLine.page - 1, BIZ.p4NameLine.x, BIZ.p4NameLine.y, BIZ.p4NameLine.w, BIZ.p4NameLine.h, v.business_name, 10.5);
+    }
+    if (plan.bizNoOk) {
+      put(BIZ.p4BizNo.page - 1, BIZ.p4BizNo.x, BIZ.p4BizNo.y, BIZ.p4BizNo.w, BIZ.p4BizNo.h, v.business_no, 10.5);
+      put(BIZ.p4NumberLine.page - 1, BIZ.p4NumberLine.x, BIZ.p4NumberLine.y, BIZ.p4NumberLine.w, BIZ.p4NumberLine.h, v.business_no, 10.5);
+    } else if (plan.rrnComplete) {
+      put(BIZ.p4NumberLine.page - 1, BIZ.p4NumberLine.x, BIZ.p4NumberLine.y, BIZ.p4NumberLine.w, BIZ.p4NumberLine.h, v.rrn, 10.5);
+    }
+  } else if (plan.rrnComplete) {
+    put(BIZ.p4NumberLine.page - 1, BIZ.p4NumberLine.x, BIZ.p4NumberLine.y, BIZ.p4NumberLine.w, BIZ.p4NumberLine.h, v.rrn, 10.5);
+  }
+
+  var bytes = await doc.save();
+  return { bytes: bytes, filled: filled };
+}
+
+btnPdf.addEventListener('click', async function(){
+  var c = collect();
+  var v = c.values, l = c.loan;
+  var plan = computePlan(c);
+  var missing = [];
+  if (!v.name) missing.push('성명');
+  if (!isValidDate(v.birth) && !plan.rrnComplete) missing.push('생년월일 (달력)');
+  if ((digitsOnly(elRrn1.value).length > 0 || digitsOnly(elRrn2.value).length > 0) && !plan.rrnComplete) missing.push('주민등록번호 13자리 (앞 6 + 뒤 7)');
+  if (!v.phone) missing.push('연락처');
+  if (!v.addr) missing.push('주소');
+  if (plan.isBiz && !v.business_name) missing.push('상호 (기업명)');
+  if (plan.isBiz && !plan.bizNoOk) missing.push('사업자등록번호 (000-00-00000)');
+  if (!v.bank) missing.push('금융기관명');
+  if (!v.acct) missing.push('계좌번호');
+  if (!isValidDate(l.date)) missing.push('작성일 (달력)');
+  if (missing.length) {
+    setPdfStatus('err', '빠진 항목이 있어요: ' + missing.join(', '));
+    return;
+  }
+  invalidatePdf('');
+  btnPdf.disabled = true;
+  setPdfStatus('', '7쪽 PDF를 만드는 중… (처음 한 번은 준비에 잠깐 걸려요)');
+  try {
+    var res = await buildPdf(c);
+    var blob = new Blob([res.bytes], { type: 'application/pdf' });
+    if (pdfUrl) { try { URL.revokeObjectURL(pdfUrl); } catch (_) {} }
+    pdfUrl = URL.createObjectURL(blob);
+    var fname = '기업과공동체_대출약정서_' + safeFilePart(v.name) + '_' + l.date.replace(/-/g, '') + '.pdf';
+    pdfDl.setAttribute('href', pdfUrl);
+    pdfDl.setAttribute('download', fname);
+    pdfMeta.textContent = (res.bytes.length / 1048576).toFixed(2) + 'MB · 7쪽 · ' + res.filled + '칸 자동 기입 · 서명 4곳은 비어 있음';
+    pdfResult.hidden = false;
+    setPdfStatus('ok', '7쪽 PDF가 완성됐어요. 아래 「PDF 저장 · 공유」를 누르세요.');
+  } catch (e) {
+    if (e && e.code === 'missing-glyph') {
+      setPdfStatus('err', 'PDF에 넣을 수 없는 글자가 있어요: ' + e.chars.join(' ') + ' — 한글·영문·숫자로 바꿔 주세요.');
+    } else if (e && e.code === 'no-decompress') {
+      setPdfStatus('err', '이 브라우저에서는 PDF를 바로 만들 수 없어요. 「JSON 파일 저장」 후 work/autofill_demo.py --data 로 만드세요.');
+    } else {
+      setPdfStatus('err', 'PDF를 만들지 못했어요: ' + (e && e.message ? e.message : '알 수 없는 오류') + ' — 「JSON 파일 저장」으로 대신할 수 있어요.');
+    }
+  } finally {
+    btnPdf.disabled = false;
+  }
+});
+
+/* ---------- JSON 보기 / 파일 저장 ---------- */
+function dataCheck(){
+  var c = collect(), miss = [];
+  if (!c.values.name) miss.push('성명');
+  if (!isValidDate(c.values.birth) && !/^\d{6}-\d{7}$/.test(c.values.rrn)) miss.push('생년월일 또는 주민등록번호');
+  if (miss.length) {
+    jsonPanel.hidden = false;
+    jsonCap.textContent = 'JSON을 만들 수 없어요';
+    jsonOut.textContent = '';
+    setCopyStatus('err', '빠진 항목: ' + miss.join(', '));
+    return false;
+  }
+  return true;
+}
+
+function showJsonPanel(kind){
+  if (!dataCheck()) return;
+  jsonPanel.hidden = false;
+  renderJsonPanel(kind, false);
+  try { jsonPanel.scrollIntoView({ block: 'nearest' }); } catch (_) {}
+}
+
+$('btn-view-autofill').addEventListener('click', function(){ showJsonPanel('autofill'); });
+$('btn-view-paysign').addEventListener('click', function(){ showJsonPanel('paysign'); });
+
+jsonOut.addEventListener('click', function(){
+  try {
+    var r = document.createRange();
+    r.selectNodeContents(jsonOut);
+    var s = window.getSelection();
+    s.removeAllRanges();
+    s.addRange(r);
+    setCopyStatus('ok', '전체가 선택됐어요. 길게 눌러 「복사」를 누르세요. (안 되면 길게 눌러 전체 선택)');
+  } catch (_) {
+    setCopyStatus('', '길게 눌러 전체 선택 → 「복사」를 누르세요.');
+  }
+});
+
+$('btn-save-autofill').addEventListener('click', function(){
+  if (!dataCheck()) return;
+  var c = collect();
+  var text = JSON.stringify(autofillPayload(), null, 2);
+  var blob = new Blob([text], { type: 'application/json' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = '대출기입_' + safeFilePart(c.values.name) + '_' + (c.loan.date || todayIso()).replace(/-/g, '') + '.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function(){ try { URL.revokeObjectURL(url); } catch (_) {} }, 30000);
+  jsonPanel.hidden = false;
+  renderJsonPanel('autofill', true);
+  setCopyStatus('ok', 'JSON 파일을 저장했어요. work/autofill_demo.py --data <파일> 로 같은 7쪽 PDF가 나와요. (주민번호 뒷자리는 마스킹되어 담겨요)');
+});
+
+/* ---------- 시작 ---------- */
+elDate.value = todayIso();
+elRelation.value = '본인';
+syncVisibility();
+update();
+})();
+</script>
+</body>
+</html>
