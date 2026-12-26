@@ -5,11 +5,18 @@
 - 공개 주소: https://limjinwoo89-ui.github.io/bsen-loan/ (저장소 `limjinwoo89-ui/bsen-loan`, 2026-12-26 `kigong-loan`에서 이름 변경)
 - 완성된 PDF 제출처: **bsen.loan@gmail.com** — 「7쪽 PDF 만들기 · 저장」 아래의 제출 안내 상자에서 **이메일 주소 복사 / 메일 앱 열기**(mailto, 제목에 성함만 반영)를 쓸 수 있습니다. PDF를 첨부해 보내고 본문에는 이름·연락처·생년월일을 적습니다. (mailto URL에는 주민등록번호·연락처 같은 민감정보를 넣지 않습니다.)
 - 파일 구성
-  - `index.html` — 입력 화면 + PDF 생성기 (이 페이지)
+  - `index.html` — 고객용 초간단 입력 화면 + PDF 생성기 (이 페이지)
+  - `logo.png` — (사)기업과공동체 공식 로고 (bsen.co.kr 홈페이지 로고 이미지, 흰 바탕 크롭, 712×108)
   - `pdf-lib.min.js`, `fontkit.umd.min.js` — 브라우저 PDF 생성 라이브러리
   - `kigong-base-pdf.js` — 양식 원본 7쪽 PDF (base64)
   - `kigong-font.js` — 한글 글꼴 부분집합 (gzip + base64)
   - `.nojekyll` — GitHub Pages에 Jekyll 처리 없이 그대로 배포
+
+## 화면 구성 (고객용 초간단 UI, 2026-12-26 적용)
+
+- 상단: 공식 로고 → 제목 `대출 약정 신청` → 안내 한 줄
+- 입력 카드 아래 큰 `제출하기` 버튼 하나 → 안심 문구 `주민등록번호는 PDF 안에만 들어가며 서버에 저장되지 않습니다.`
+- 직원용 도구는 `직원용 도구 ▾` 접힘 안에 그대로 둠: `7쪽 PDF 직접 저장`, `이메일 주소 복사`, `메일 앱 열기`, `기입 데이터 JSON 보기`, `JSON 파일 저장`, `페이싸인 발송용 JSON 보기`, `예시 채우기`, `초기화`
 
 ## 하는 일
 
