@@ -2,7 +2,8 @@
 
 (사)기업과공동체 서민금융의 통합 대출거래 약정서(개인) 7쪽 자동기입 도구입니다. 브라우저 안에서만 동작하는 정적 페이지(GitHub Pages)로, 입력값은 서버로 전송되지 않고 어디에도 저장되지 않습니다.
 
-- 공개 주소(예정): https://limjinwoo89-ui.github.io/kigong-loan/
+- 공개 주소: https://limjinwoo89-ui.github.io/bsen-loan/ (저장소 `limjinwoo89-ui/bsen-loan`, 2026-12-26 `kigong-loan`에서 이름 변경)
+- 완성된 PDF 제출처: **bsen.loan@gmail.com** — 「7쪽 PDF 만들기 · 저장」 아래의 제출 안내 상자에서 **이메일 주소 복사 / 메일 앱 열기**(mailto, 제목에 성함만 반영)를 쓸 수 있습니다. PDF를 첨부해 보내고 본문에는 이름·연락처·생년월일을 적습니다. (mailto URL에는 주민등록번호·연락처 같은 민감정보를 넣지 않습니다.)
 - 파일 구성
   - `index.html` — 입력 화면 + PDF 생성기 (이 페이지)
   - `pdf-lib.min.js`, `fontkit.umd.min.js` — 브라우저 PDF 생성 라이브러리

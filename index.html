@@ -215,6 +215,16 @@ code{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;fo
 .result .meta{display:block;margin-top:2px;font-size:12.5px;color:var(--quiet);}
 .result .btn{margin-top:10px;width:100%;}
 
+/* 제출 안내 (bsen.loan@gmail.com) */
+.submit{margin-top:14px;padding:14px;border-radius:16px;background:var(--teal-tint);display:flex;flex-direction:column;gap:10px;}
+.submit h3{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.01em;line-height:1.45;color:var(--text);overflow-wrap:anywhere;}
+.submit .mail{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14.5px;letter-spacing:-.01em;color:var(--teal);}
+.submit .desc{margin:0;font-size:13px;line-height:1.5;color:var(--quiet);}
+.submit .btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.submit .btn{width:100%;min-width:0;min-height:46px;padding:0 8px;font-size:14px;white-space:nowrap;}
+@media (max-width:340px){ .submit .btns{grid-template-columns:minmax(0,1fr);} }
+.submit .status{font-size:13px;color:var(--quiet);}
+
 pre.json{margin:0;padding:12px;border-radius:12px;background:var(--card);font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.5;white-space:pre-wrap;word-break:break-all;color:var(--text);max-height:280px;overflow:auto;-webkit-user-select:text;user-select:text;cursor:text;}
 .jsonbox{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;background:var(--fill);}
 .json-cap{margin:0;font-size:13px;font-weight:700;color:var(--text);line-height:1.4;}
@@ -519,6 +529,15 @@ pre.json{margin:0;padding:12px;border-radius:12px;background:var(--card);font-fa
           <div class="result" id="pdf-result" hidden>
             <p><b>7쪽 PDF가 준비됐어요</b><span class="meta" id="pdf-meta"></span></p>
             <a class="btn primary" id="pdf-dl" href="#" download="약정서.pdf">PDF 저장 · 공유</a>
+          </div>
+          <div class="submit" id="submit-box" aria-labelledby="h-submit">
+            <h3 id="h-submit">완성된 PDF 제출처: <span class="mail">bsen.loan@gmail.com</span></h3>
+            <p class="desc">PDF를 저장한 뒤 아래 버튼으로 메일을 열어 첨부·전송해 주세요. (제목 예: [대출약정서] 성함 / 본문에 이름·연락처·생년월일 기재)</p>
+            <div class="btns">
+              <button type="button" class="btn" id="btn-copy-email">이메일 주소 복사</button>
+              <a class="btn primary" id="btn-mail" href="mailto:bsen.loan@gmail.com">메일 앱 열기</a>
+            </div>
+            <p class="status" id="submit-status" role="status" aria-live="polite"></p>
           </div>
           <div class="f2">
             <button type="button" class="btn" id="btn-view-autofill">기입 데이터 JSON 보기</button>
@@ -1028,6 +1047,7 @@ function update(){
   }
 
   if (!jsonPanel.hidden && currentJsonKind) renderJsonPanel(currentJsonKind, true);
+  syncMailButton();
 }
 
 function renderJsonPanel(kind, keepStatus){
@@ -1041,6 +1061,57 @@ function renderJsonPanel(kind, keepStatus){
     setCopyStatus('', '상자를 탭하면 전체가 선택돼요. 길게 눌러 「복사」를 누르세요. (주민번호 뒷자리는 가려져 있어요)');
   }
 }
+
+/* ---------- 제출 안내 (bsen.loan@gmail.com) ---------- */
+var SUBMIT_EMAIL = 'bsen.loan@gmail.com';
+var btnCopyEmail = $('btn-copy-email'), btnMail = $('btn-mail'), submitStatus = $('submit-status');
+var copyLabelTimer = null;
+function setSubmitStatus(kind, text){
+  submitStatus.className = 'status' + (kind ? ' ' + kind : '');
+  submitStatus.textContent = text || '';
+}
+/* mailto에는 제목의 성함만 넣는다 — 주민등록번호·연락처·생년월일 등 민감정보는 절대 URL에 넣지 않는다 */
+function mailtoHref(){
+  var nm = val('f-name').replace(/[\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 30);
+  var subject = '[대출약정서]' + (nm ? ' ' + nm : '');
+  var body = '안녕하세요, 대출약정서 PDF를 첨부합니다.\n\n- 이름: \n- 연락처: \n- 생년월일: \n';
+  return 'mailto:' + SUBMIT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function syncMailButton(){ btnMail.setAttribute('href', mailtoHref()); }
+function legacyCopyText(text){
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.left = '0'; ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.focus(); ta.select();
+  try { ta.setSelectionRange(0, text.length); } catch (_) {}
+  var ok = false;
+  try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
+  ta.remove();
+  return ok;
+}
+btnCopyEmail.addEventListener('click', function(){
+  function done(ok){
+    if (ok) {
+      setSubmitStatus('ok', SUBMIT_EMAIL + ' 복사됐어요. 메일 받는 사람 칸에 붙여넣어 주세요.');
+      btnCopyEmail.textContent = '복사됨 ✓';
+      if (copyLabelTimer) clearTimeout(copyLabelTimer);
+      copyLabelTimer = setTimeout(function(){ btnCopyEmail.textContent = '이메일 주소 복사'; }, 1800);
+    } else {
+      setSubmitStatus('err', '자동 복사가 안 됐어요. 주소를 길게 눌러 직접 복사해 주세요: ' + SUBMIT_EMAIL);
+    }
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+    navigator.clipboard.writeText(SUBMIT_EMAIL).then(function(){ done(true); }, function(){ done(legacyCopyText(SUBMIT_EMAIL)); });
+  } else {
+    done(legacyCopyText(SUBMIT_EMAIL));
+  }
+});
+btnMail.addEventListener('click', function(){
+  syncMailButton();
+  setSubmitStatus('', '메일 앱이 열리고 있어요. PDF 파일을 첨부하고 본문에 이름·연락처·생년월일을 적어 보내 주세요.');
+});
 
 function hideJsonPanel(){
   jsonPanel.hidden = true;
