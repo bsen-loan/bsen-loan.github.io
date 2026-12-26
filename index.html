@@ -493,14 +493,6 @@ html.addr-open,html.addr-open body{overflow:hidden;}
             </div>
           </div>
           <div class="field">
-            <label id="lb-loantype">대출 구분</label>
-            <div class="seg" role="group" aria-labelledby="lb-loantype">
-              <button type="button" data-loantype="신규" aria-pressed="true">신규 대출</button>
-              <button type="button" data-loantype="대환" aria-pressed="false">대환 대출</button>
-            </div>
-            <p class="hint">1쪽 「대출금 수령」의 <b>□ 신규 대출 / □ 대환 대출</b> 중 고른 쪽에 체크돼요.</p>
-          </div>
-          <div class="field">
             <label id="lb-payday">CMS 희망 납부일</label>
             <div class="chips" role="group" aria-labelledby="lb-payday" id="payday-chips"></div>
             <div class="mini-row" id="payday-direct-wrap" hidden>
@@ -645,7 +637,7 @@ html.addr-open,html.addr-open body{overflow:hidden;}
 
         <h3 class="subhead">쪽별 적용</h3>
         <ul class="pglist">
-          <li class="pgrow"><span class="pgchip">1쪽</span><div class="pt"><div class="pt-top"><b>대출거래 약정서 1</b><span class="cnt" id="cnt-p1">자동 16 · 서명 2</span></div><p>성명 · 주민등록번호(생년월일) · 주소 · 계좌 3칸(은행·번호·예금주) · 작성일 · 대출과목 · 대출금액 2칸 · 신규/대환 · ④ 대출기간 · ⑤ 이자율 · ⑦ 지연배상금 · ⑧ 계산방법 · ⑨ 실행방법 · ⑩ 선택납입일·상환방법 · ⑪ 원단위</p></div></li>
+          <li class="pgrow"><span class="pgchip">1쪽</span><div class="pt"><div class="pt-top"><b>대출거래 약정서 1</b><span class="cnt" id="cnt-p1">자동 16 · 서명 2</span></div><p>성명 · 주민등록번호(생년월일) · 주소 · 계좌 3칸(은행·번호·예금주) · 작성일 · 대출과목 · 대출금액 2칸 · 신규 대출(고정) · ④ 대출기간 · ⑤ 이자율 · ⑦ 지연배상금 · ⑧ 계산방법 · ⑨ 실행방법 · ⑩ 선택납입일·상환방법 · ⑪ 원단위</p></div></li>
           <li class="pgrow"><span class="pgchip">2쪽</span><div class="pt"><div class="pt-top"><b>대출거래 약정서 2</b><span class="cnt">자동 1 · 서명 1</span></div><p>제4조 특약 「본 인」 성명</p></div></li>
           <li class="pgrow"><span class="pgchip">3쪽</span><div class="pt"><div class="pt-top"><b>CMS 출금이체 신청서</b><span class="cnt">자동 14 · 동의 2 · 서명 1</span></div><p>신청인·예금주 이름 3칸 · 연락처 4칸 · 은행·계좌번호·관계 · 작성일 · <b>납부일(매월 ○○일)</b></p></div></li>
           <li class="pgrow"><span class="pgchip">4쪽</span><div class="pt"><div class="pt-top"><b>채무이행각서</b><span class="cnt" id="cnt-p4">자동 13 · 서명 1</span></div><p>대표자 성명 2칸 · 연락처 · 주소 · 작성일 · (개인사업자) 기업명·사업자등록번호 · 하단 기업(해당자) · 하단 사업자등록번호/주민등록번호 · <b>채무금액 2칸 · 변제기일 · 서약문 날짜 3칸</b></p></div></li>
@@ -829,8 +821,8 @@ var T = {
   chkUnit:        [117.0, 757.7]    // ⑪ □ 원단위로 합니다
 };
 var CHECK_SIZE = 10.5;
-/* 1쪽 대출금 수령 □ 신규 대출 / □ 대환 대출 (기본 신규) */
-var LOAN_TYPE_CHECK = {'신규':[43.1,230.15],'대환':[43.1,279.45]};
+/* 1쪽 대출금 수령 □ 신규 대출 고정 */
+var LOAN_TYPE_CHECK = {'신규':[43.1,230.15]};
 /* 3쪽 CMS 납부일 「매월 ○○일」 · 4쪽 각서 채무금액·변제기일·서약문 · 5쪽 이익자-2 체크 */
 var CMS_PAYDAY = {page:3, cx:228.1, base:340.5, maxw:16};
 var P4_AMOUNT_K = {page:4, cx:306.0, base:330.3, maxw:74};
@@ -1002,7 +994,7 @@ buildChips('payday-chips', 'data-payday', PAYDAY_CHIPS);
 setPressed('[data-payday]', 'data-payday', '15');
 
 /* ---------- 선택 상태 ---------- */
-var SEG_ATTRS = ['data-subject','data-rate','data-calc','data-entity','data-expiry','data-loantype'];
+var SEG_ATTRS = ['data-subject','data-rate','data-calc','data-entity','data-expiry'];
 var CHIP_ATTRS = ['data-term','data-repay','data-payday'];
 function currentPressed(sel, attr){
   var el = document.querySelector(sel + '[aria-pressed="true"]');
@@ -1047,7 +1039,7 @@ function collect(){
   var expiryMode = currentPressed('[data-expiry]', 'data-expiry') || 'from_run';
   var rateType = currentPressed('[data-rate]', 'data-rate');
   var repayMethod = currentPressed('[data-repay]', 'data-repay');
-  var loanType = currentPressed('[data-loantype]', 'data-loantype') || '신규';
+  var loanType = '신규';
   var paydaySel = currentPressed('[data-payday]', 'data-payday') || '15';
   var payDay = 0;
   if (paydaySel === 'direct') payDay = parseInt(digitsOnly(val('f-payday')), 10) || 0;
@@ -1102,8 +1094,8 @@ function termFills(l){
   var checks = [], texts = [];
   function chk(g, c){ checks.push({g:g, c:c}); }
   function txt(g, t, spec){ texts.push({g:g, t:t, cx:spec.cx, base:spec.base, maxw:spec.maxw}); }
-  // 1쪽 대출금 수령 구분 — 신규 대출(기본) / 대환 대출 · ⑨ 실행방법 · ⑩ 선택납입일 · ⑪ 원단위
-  chk('base', LOAN_TYPE_CHECK[l.loan_type === '대환' ? '대환' : '신규']);
+  // 1쪽 대출금 수령 구분 — 신규 대출 고정 · ⑨ 실행방법 · ⑩ 선택납입일 · ⑪ 원단위
+  chk('base', LOAN_TYPE_CHECK['신규']);
   chk('base', T.chkExec);
   chk('base', T.chkPayDay);
   chk('base', T.chkUnit);
@@ -1634,12 +1626,12 @@ function onNameInput(){
 }
 
 /* ---------- 선택 버튼 ---------- */
-document.querySelectorAll('[data-subject],[data-rate],[data-calc],[data-entity],[data-expiry],[data-loantype]').forEach(function(b){
+document.querySelectorAll('[data-subject],[data-rate],[data-calc],[data-entity],[data-expiry]').forEach(function(b){
   b.addEventListener('click', function(){
     var attr = SEG_ATTRS.filter(function(a){ return b.hasAttribute(a); })[0];
     if (!attr) return;
     var cur = b.getAttribute('aria-pressed') === 'true';
-    if (cur && (attr === 'data-expiry' || attr === 'data-entity' || attr === 'data-loantype')) return;   // 항상 하나는 선택
+    if (cur && (attr === 'data-expiry' || attr === 'data-entity')) return;   // 항상 하나는 선택
     setPressed('[' + attr + ']', attr, cur ? '' : b.getAttribute(attr));
     if (attr === 'data-rate' && currentPressed('[data-rate]', 'data-rate') !== '변동') $('cb-var3m').checked = false;
     syncVisibility();
