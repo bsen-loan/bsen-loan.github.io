@@ -266,6 +266,30 @@ pre.json{margin:0;padding:12px;border-radius:12px;background:var(--card);font-fa
 .addr-row .inp{flex:1 1 auto;min-width:0;}
 .addr-row .btn{flex:none;min-height:48px;padding:0 14px;font-size:14.5px;white-space:nowrap;}
 .addr-hint.err{color:var(--red);}
+
+/* 생년월일 직접 입력 + 우측 달력 버튼 */
+.birth-row{position:relative;display:flex;gap:8px;align-items:stretch;}
+.birth-row .inp{flex:1 1 auto;min-width:0;}
+.birth-row .btn{flex:none;min-width:48px;width:48px;height:48px;min-height:48px;padding:0;}
+.birth-row .btn .glyph{width:22px;height:22px;}
+.birth-picker{position:absolute;right:0;top:0;width:48px;height:48px;margin:0;padding:0;border:0;opacity:0;pointer-events:none;}
+.birth-picker.no-sp{pointer-events:auto;z-index:2;}
+.birth-hint.err{color:var(--red);}
+
+/* 선택형 드롭다운 (금융기관명·거치기간) */
+select.inp.sel{
+  padding-right:40px;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23525C6B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;background-size:20px 20px;
+  text-overflow:ellipsis;
+}
+select.inp.sel option,select.inp.sel optgroup{color:var(--text);background:var(--card);font-weight:500;}
+select.inp.sel:focus{outline:2px solid var(--key);outline-offset:-2px;}
+
+/* 총 대출기간 + 거치기간 자동 계산 요약 */
+.schedule-out{padding:0 2px;}
+.schedule-out.on{color:var(--text);font-weight:700;}
+.schedule-out.err{color:var(--red);font-weight:700;}
 html.addr-open,html.addr-open body{overflow:hidden;}
 .addr-modal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:12px;}
 .addr-backdrop{position:absolute;inset:0;background:rgb(8 12 18 / .58);}
@@ -285,6 +309,7 @@ html.addr-open,html.addr-open body{overflow:hidden;}
   <symbol id="glyph-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="glyph-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.3" fill="currentColor"/></symbol>
   <symbol id="glyph-alert-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="glyph-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 </svg>
 
 <div class="app">
@@ -318,9 +343,13 @@ html.addr-open,html.addr-open body{overflow:hidden;}
             <input class="inp" id="f-name" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="홍길동">
           </div>
           <div class="field">
-            <label for="f-birth">생년월일 (달력)</label>
-            <input class="inp" id="f-birth" type="date" min="1900-01-01" max="2100-12-31" autocomplete="off">
-            <p class="hint">달력에서 고르면 주민등록번호 <b>앞 6자리</b>가 자동으로 맞춰져요.</p>
+            <label for="f-birth">생년월일</label>
+            <div class="birth-row">
+              <input class="inp" id="f-birth" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="예: 1989-02-28 (숫자 8자리)">
+              <button type="button" class="btn" id="btn-birth-cal" aria-label="달력에서 생년월일 선택"><svg class="glyph" aria-hidden="true"><use href="#glyph-calendar"></use></svg></button>
+              <input class="birth-picker" id="f-birth-picker" type="date" tabindex="-1" aria-hidden="true" min="1900-01-01" max="2100-12-31">
+            </div>
+            <p class="hint" id="birth-hint" data-state="ok" role="status" aria-live="polite">직접 입력(예: 1989-02-28)하거나 오른쪽 달력 버튼으로 고르면 주민등록번호 <b>앞 6자리</b>가 자동으로 맞춰져요.</p>
           </div>
           <div class="field">
             <label for="f-rrn1">주민등록번호</label>
@@ -360,12 +389,65 @@ html.addr-open,html.addr-open body{overflow:hidden;}
             </div>
           </div>
           <div class="field">
-            <label id="lb-bank">금융기관명</label>
-            <div class="chips" role="group" aria-labelledby="lb-bank" id="bank-chips"></div>
+            <label for="f-bank-select">금융기관명</label>
+            <select class="inp sel" id="f-bank-select" autocomplete="off">
+              <option value="">-- 은행 선택 --</option>
+              <optgroup label="시중·특수은행">
+                <option value="KB국민은행">KB국민은행</option>
+                <option value="신한은행">신한은행</option>
+                <option value="우리은행">우리은행</option>
+                <option value="하나은행">하나은행</option>
+                <option value="NH농협은행">NH농협은행</option>
+                <option value="IBK기업은행">IBK기업은행</option>
+                <option value="KDB산업은행">KDB산업은행</option>
+                <option value="SH수협은행">SH수협은행</option>
+                <option value="SC제일은행">SC제일은행</option>
+                <option value="한국씨티은행">한국씨티은행</option>
+              </optgroup>
+              <optgroup label="인터넷전문은행">
+                <option value="카카오뱅크">카카오뱅크</option>
+                <option value="토스뱅크">토스뱅크</option>
+                <option value="케이뱅크">케이뱅크</option>
+              </optgroup>
+              <optgroup label="지방은행">
+                <option value="BNK부산은행">BNK부산은행</option>
+                <option value="BNK경남은행">BNK경남은행</option>
+                <option value="iM뱅크(구 대구은행)">iM뱅크(구 대구은행)</option>
+                <option value="광주은행">광주은행</option>
+                <option value="전북은행">전북은행</option>
+                <option value="제주은행">제주은행</option>
+              </optgroup>
+              <optgroup label="상호금융·우체국·저축은행">
+                <option value="우체국">우체국</option>
+                <option value="새마을금고">새마을금고</option>
+                <option value="신협">신협</option>
+                <option value="단위농협(지역농·축협)">단위농협(지역농·축협)</option>
+                <option value="수협중앙회(회원수협)">수협중앙회(회원수협)</option>
+                <option value="산림조합">산림조합</option>
+                <option value="저축은행(SBI·OK·웰컴 등)">저축은행(SBI·OK·웰컴 등)</option>
+              </optgroup>
+              <optgroup label="증권사">
+                <option value="미래에셋증권">미래에셋증권</option>
+                <option value="한국투자증권">한국투자증권</option>
+                <option value="삼성증권">삼성증권</option>
+                <option value="NH투자증권">NH투자증권</option>
+                <option value="KB증권">KB증권</option>
+                <option value="키움증권">키움증권</option>
+                <option value="신한투자증권">신한투자증권</option>
+                <option value="하나증권">하나증권</option>
+                <option value="토스증권">토스증권</option>
+                <option value="카카오페이증권">카카오페이증권</option>
+                <option value="대신증권">대신증권</option>
+                <option value="메리츠증권">메리츠증권</option>
+              </optgroup>
+              <optgroup label="기타">
+                <option value="기타">기타 (직접 입력)</option>
+              </optgroup>
+            </select>
             <div class="mini-row" id="bank-other-wrap" hidden>
               <input class="inp" id="f-bank-other" type="text" autocomplete="off" placeholder="금융기관명 직접 입력 (예: 수협은행)" aria-label="금융기관명 직접 입력">
             </div>
-            <p class="hint">고른 은행은 약정서의 <b>금융기관명</b>과 CMS <b>출금계좌 금융기관</b>에 자동으로 들어가요.</p>
+            <p class="hint">고른 금융기관은 약정서의 <b>금융기관명</b>과 CMS <b>출금계좌 금융기관</b>에 자동으로 들어가요.</p>
           </div>
           <div class="field">
             <label for="f-acct">계좌번호</label>
@@ -419,6 +501,7 @@ html.addr-open,html.addr-open body{overflow:hidden;}
               <input class="inp" id="f-term-months" type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="총 개월 수 (예: 18)" aria-label="총 대출기간 개월 수">
             </div>
             <p class="amount-out" id="term-out" aria-live="polite">기간을 고르면 「N년 N개월」로 바뀌어요.</p>
+            <p class="amount-out schedule-out" id="term-grace-out" aria-live="polite"></p>
           </div>
           <div class="field">
             <label class="chk">
@@ -471,11 +554,27 @@ html.addr-open,html.addr-open body{overflow:hidden;}
             <div class="chips" role="group" aria-labelledby="lb-repay" id="repay-chips"></div>
           </div>
           <div class="field" id="grace-wrap">
-            <label id="lb-grace">거치기간</label>
-            <div class="chipgrid" role="group" aria-labelledby="lb-grace" id="grace-chips"></div>
+            <label for="f-grace-select">거치기간</label>
+            <select class="inp sel" id="f-grace-select" autocomplete="off">
+              <option value="0">거치 없음 (0개월)</option>
+              <option value="1">1개월</option>
+              <option value="2">2개월</option>
+              <option value="3">3개월</option>
+              <option value="4">4개월</option>
+              <option value="5">5개월</option>
+              <option value="6">6개월</option>
+              <option value="7">7개월</option>
+              <option value="8">8개월</option>
+              <option value="9">9개월</option>
+              <option value="10">10개월</option>
+              <option value="11">11개월</option>
+              <option value="12">12개월</option>
+              <option value="direct">직접 입력</option>
+            </select>
             <div class="mini-row" id="grace-direct-wrap" hidden>
               <input class="inp" id="f-grace-months" type="text" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="거치 개월 수 (13개월 이상)" aria-label="거치기간 개월 수">
             </div>
+            <p class="amount-out schedule-out" id="grace-out" aria-live="polite"></p>
             <p class="hint">거치기간을 고르면 ⑩ 거치방법 칸에 체크되고, 위 ⑤ <b>거치기간 중 연 %</b>에 거치기간 금리를 적어 주세요.</p>
           </div>
 
@@ -729,12 +828,7 @@ var PAYSIGN_FIELDS = [
   {"type":"checkbox","page":7,"x":515,"y":603,"w":48,"h":38,"required":true,"label":"고유식별정보 처리 동의함"}
 ];
 
-var BANK_FULL = {'국민':'국민은행','신한':'신한은행','우리':'우리은행','하나':'하나은행','NH농협':'NH농협은행','IBK기업':'IBK기업은행','부산':'부산은행','카카오뱅크':'카카오뱅크','토스뱅크':'토스뱅크','케이뱅크':'케이뱅크'};
-var BANK_CHIPS = [['국민','국민'],['신한','신한'],['우리','우리'],['하나','하나'],['NH농협','NH농협'],['IBK기업','IBK기업'],['부산','부산'],['카카오뱅크','카카오뱅크'],['토스뱅크','토스뱅크'],['케이뱅크','케이뱅크'],['기타','기타(직접입력)']];
 var TERM_CHIPS = [['6','6개월'],['12','12개월'],['24','24개월'],['36','36개월'],['60','60개월'],['direct','직접입력']];
-var GRACE_CHIPS = [['0','없음']];
-for (var gi = 1; gi <= 12; gi++) GRACE_CHIPS.push([String(gi), gi + '개월']);
-GRACE_CHIPS.push(['direct','직접입력']);
 var REPAY_CHIPS = [['원리금균등','원리금균등 분할상환'],['원금균등','원금균등 분할상환'],['만기일시','만기일시 상환']];
 var BADGE_MAX = {name:10,birth:2,phone:5,addr:2,acct:6,relation:1,date:15,subject:1,amount:2,biz:4,term:5,rate:6,late:1,calc:1,repay:2};
 var TOTAL_MAX = 63;
@@ -829,12 +923,12 @@ function rrn6FromBirth(s){
 }
 
 /* ---------- 원소 ---------- */
-var elName = $('f-name'), elBirth = $('f-birth'), elRrn1 = $('f-rrn1'), elRrn2 = $('f-rrn2'),
-    elPhone = $('f-phone'), elAddr = $('f-addr'), elAddrDetail = $('f-addr-detail'), elBankOther = $('f-bank-other'), elAcct = $('f-acct'),
+var elName = $('f-name'), elBirth = $('f-birth'), elBirthPicker = $('f-birth-picker'), elRrn1 = $('f-rrn1'), elRrn2 = $('f-rrn2'),
+    elPhone = $('f-phone'), elAddr = $('f-addr'), elAddrDetail = $('f-addr-detail'), elBankSelect = $('f-bank-select'), elBankOther = $('f-bank-other'), elAcct = $('f-acct'),
     elHolder = $('f-holder'), elRelation = $('f-relation'), elBizName = $('f-bizname'), elBizNo = $('f-bizno'),
     elAmount = $('f-amount'), elDate = $('f-date'), elTermMonths = $('f-term-months'),
     elExpiryDate = $('f-expiry-date'), elGraceRate = $('f-grace-rate'), elRepayRate = $('f-repay-rate'),
-    elGraceMonths = $('f-grace-months');
+    elGraceSelect = $('f-grace-select'), elGraceMonths = $('f-grace-months');
 var amountOut = $('amount-out'), termOut = $('term-out'), cntNow = $('cnt-now');
 var pdfStatus = $('pdf-status'), pdfResult = $('pdf-result'), pdfMeta = $('pdf-meta'), pdfDl = $('pdf-dl'), btnPdf = $('btn-pdf');
 var copyStatus = $('copy-status'), jsonPanel = $('json-panel'), jsonOut = $('json-out'), jsonCap = $('json-cap');
@@ -858,14 +952,12 @@ function buildChips(boxId, attr, items){
     box.appendChild(b);
   });
 }
-buildChips('bank-chips', 'data-bank', BANK_CHIPS);
 buildChips('term-chips', 'data-term', TERM_CHIPS);
 buildChips('repay-chips', 'data-repay', REPAY_CHIPS);
-buildChips('grace-chips', 'data-grace', GRACE_CHIPS);
 
 /* ---------- 선택 상태 ---------- */
 var SEG_ATTRS = ['data-subject','data-rate','data-calc','data-entity','data-expiry'];
-var CHIP_ATTRS = ['data-bank','data-term','data-repay','data-grace'];
+var CHIP_ATTRS = ['data-term','data-repay'];
 function currentPressed(sel, attr){
   var el = document.querySelector(sel + '[aria-pressed="true"]');
   return el ? (el.getAttribute(attr) || '') : '';
@@ -878,12 +970,12 @@ function setPressed(sel, attr, value){
 function syncVisibility(){
   var entity = currentPressed('[data-entity]', 'data-entity') || '개인';
   $('biz-fields').hidden = entity !== '개인사업자';
-  $('bank-other-wrap').hidden = currentPressed('[data-bank]', 'data-bank') !== '기타';
+  $('bank-other-wrap').hidden = elBankSelect.value !== '기타';
   $('term-direct-wrap').hidden = currentPressed('[data-term]', 'data-term') !== 'direct';
   $('expiry-date-wrap').hidden = (currentPressed('[data-expiry]', 'data-expiry') || 'from_run') !== 'date';
   $('var3m-wrap').hidden = currentPressed('[data-rate]', 'data-rate') !== '변동';
   $('grace-wrap').hidden = currentPressed('[data-repay]', 'data-repay') === '만기일시';
-  $('grace-direct-wrap').hidden = (currentPressed('[data-grace]', 'data-grace') || '0') !== 'direct';
+  $('grace-direct-wrap').hidden = (elGraceSelect.value || '0') !== 'direct';
 }
 
 /* ---------- 값 모으기 ---------- */
@@ -893,8 +985,8 @@ function collect(){
   var holder = val('f-holder');
   if (!holder) holder = name;
   var entity = currentPressed('[data-entity]', 'data-entity') || '개인';
-  var bankKey = currentPressed('[data-bank]', 'data-bank');
-  var bank = bankKey === '기타' ? val('f-bank-other') : (BANK_FULL[bankKey] || '');
+  var bankKey = elBankSelect.value || '';
+  var bank = bankKey === '기타' ? val('f-bank-other') : bankKey;
   var rrn1 = digitsOnly(val('f-rrn1')).slice(0,6);
   var rrn2 = digitsOnly(val('f-rrn2')).slice(0,7);
   var rrnFull = (rrn1.length === 6 && rrn2.length === 7) ? rrn1 + '-' + rrn2 : '';
@@ -908,7 +1000,7 @@ function collect(){
   var expiryMode = currentPressed('[data-expiry]', 'data-expiry') || 'from_run';
   var rateType = currentPressed('[data-rate]', 'data-rate');
   var repayMethod = currentPressed('[data-repay]', 'data-repay');
-  var graceSel = currentPressed('[data-grace]', 'data-grace') || '0';
+  var graceSel = elGraceSelect.value || '0';
   var graceMonths = graceSel === 'direct' ? (parseInt(digitsOnly(val('f-grace-months')), 10) || 0) : (parseInt(graceSel, 10) || 0);
   if (graceMonths < 1 || graceMonths > 120) graceMonths = 0;
   if (repayMethod === '만기일시') graceMonths = 0;
@@ -1077,6 +1169,30 @@ function paysignPayload(){
 }
 
 /* ---------- 미리보기 ---------- */
+function updateScheduleOut(c){
+  var term = c.loan.term_months, grace = c.loan.grace_months, method = c.loan.repay_method;
+  var text, kind = '';
+  if (!(term > 0)) {
+    text = '총 대출기간과 거치기간을 고르면 남은 원금 상환기간을 함께 보여줘요.';
+  } else if (grace <= 0) {
+    kind = 'on';
+    text = method === '만기일시'
+      ? '총 ' + term + '개월 (거치 없음 · 만기일시 상환)'
+      : '총 ' + term + '개월 (거치 없음 · 바로 원금 상환 ' + term + '개월)';
+  } else if (grace >= term) {
+    kind = 'err';
+    text = '거치기간은 총 대출기간보다 짧아야 해요. (총 ' + term + '개월 · 거치 ' + grace + '개월)';
+  } else {
+    kind = 'on';
+    text = '총 ' + term + '개월 (거치 ' + grace + '개월 + 원금 상환 ' + (term - grace) + '개월)';
+  }
+  [$('term-grace-out'), $('grace-out')].forEach(function(el){
+    if (!el) return;
+    el.className = 'amount-out schedule-out' + (kind ? ' ' + kind : '');
+    el.textContent = text;
+  });
+}
+
 function update(){
   var c = collect();
   var plan = computePlan(c);
@@ -1120,6 +1236,7 @@ function update(){
     termOut.textContent = '기간을 고르면 「N년 N개월」로 바뀌어요.';
   }
 
+  updateScheduleOut(c);
   if (!jsonPanel.hidden && currentJsonKind) renderJsonPanel(currentJsonKind, true);
   syncMailButton();
 }
@@ -1334,19 +1451,68 @@ function sanitizeInp(el, fn){
   var v = fn(el.value);
   if (el.value !== v) el.value = v;
 }
+var BIRTH_HINT_HTML = '직접 입력(예: 1989-02-28)하거나 오른쪽 달력 버튼으로 고르면 주민등록번호 <b>앞 6자리</b>가 자동으로 맞춰져요.';
+var BIRTH_HINT_ERR = '날짜가 올바르지 않아요. 예: 1989-02-28 (숫자 8자리)';
+function setBirthHint(kind){
+  var h = $('birth-hint');
+  if (h.dataset.state === kind) return;
+  h.dataset.state = kind;
+  h.classList.toggle('err', kind === 'err');
+  if (kind === 'err') h.textContent = BIRTH_HINT_ERR;
+  else h.innerHTML = BIRTH_HINT_HTML;
+}
+/* 숫자만 입력해도 YYYY-MM-DD 로 자동 하이픈 · 1989.02.28 / 1989/02/28 / 19890228 모두 동일하게 처리 */
+function fmtBirthTyping(s){
+  var t = String(s == null ? '' : s);
+  var m = /^(\d{4})\s*[./]\s*(\d{1,2})\s*[./]\s*(\d{1,2})$/.exec(t.trim());
+  if (m && (digitsOnly(m[1] + m[2] + m[3]).length === 8)) {
+    return m[1] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2);
+  }
+  var d = digitsOnly(t).slice(0, 8);
+  if (d.length <= 4) return d;
+  if (d.length <= 6) return d.slice(0,4) + '-' + d.slice(4);
+  return d.slice(0,4) + '-' + d.slice(4,6) + '-' + d.slice(6);
+}
+function syncBirthPicker(){
+  var iso = isValidDate(elBirth.value) ? elBirth.value : '';
+  if (elBirthPicker.value !== iso) elBirthPicker.value = iso;
+}
 function onBirthInput(){
+  sanitizeInp(elBirth, fmtBirthTyping);
   var b = elBirth.value;
+  syncBirthPicker();
   if (isValidDate(b)) {
+    setBirthHint('ok');
     var six = rrn6FromBirth(b);
     if (elRrn1.value !== six) elRrn1.value = six;
+  } else if (b.length === 10) {
+    setBirthHint('err');
+  } else {
+    setBirthHint('ok');
   }
   refresh();
+}
+function onBirthPickerChange(){
+  var v = elBirthPicker.value;
+  if (!isValidDate(v)) return;
+  if (elBirth.value !== v) elBirth.value = v;
+  setBirthHint('ok');
+  var six = rrn6FromBirth(v);
+  if (elRrn1.value !== six) elRrn1.value = six;
+  refresh();
+}
+function openBirthPicker(){
+  syncBirthPicker();
+  try {
+    if (typeof elBirthPicker.showPicker === 'function') { elBirthPicker.showPicker(); return; }
+  } catch (_) {}
+  try { elBirthPicker.focus(); elBirthPicker.click(); } catch (_) {}
 }
 function onRrn1Input(){
   sanitizeInp(elRrn1, function(s){ return digitsOnly(s).slice(0,6); });
   if (elRrn1.value.length === 6) {
     var b = birthFromRrn6(elRrn1.value);
-    if (b && elBirth.value !== b) elBirth.value = b;
+    if (b && elBirth.value !== b) { elBirth.value = b; syncBirthPicker(); setBirthHint('ok'); }
   }
   refresh();
 }
@@ -1423,8 +1589,8 @@ function setChipOn(attr, value){ setPressed('[' + attr + ']', attr, value); }
 $('btn-sample').addEventListener('click', function(){
   setEntity('개인');
   elName.value = '홍길동';
-  elBirth.value = '1990-01-01';
-  elRrn1.value = '900101';
+  elBirth.value = '1989-02-28';
+  elRrn1.value = '890228';
   elRrn2.value = '0000000';
   elRrn2.type = 'password';
   $('btn-rrn-eye').textContent = '보기';
@@ -1435,7 +1601,7 @@ $('btn-sample').addEventListener('click', function(){
   resetAddrHint();
   elBizName.value = '';
   elBizNo.value = '';
-  setChipOn('data-bank', '국민');
+  elBankSelect.value = 'KB국민은행';
   elBankOther.value = '';
   elAcct.value = '000-00-0000-000';
   holderTouched = false;
@@ -1454,10 +1620,12 @@ $('btn-sample').addEventListener('click', function(){
   elGraceRate.value = '';
   elRepayRate.value = '4.5';
   setChipOn('data-repay', '원리금균등');
-  setChipOn('data-grace', '0');
+  elGraceSelect.value = '0';
   elGraceMonths.value = '';
   $('cb-late').checked = true;
   setCalc('일');
+  syncBirthPicker();
+  setBirthHint('ok');
   syncVisibility();
   invalidatePdf('');
   hideJsonPanel();
@@ -1476,10 +1644,12 @@ $('btn-reset').addEventListener('click', function(){
   holderTouched = false;
   setEntity('개인');
   setSubject('');
-  setChipOn('data-bank', '');
+  elBankSelect.value = '';
   setChipOn('data-term', '');
   setChipOn('data-repay', '');
-  setChipOn('data-grace', '0');
+  elGraceSelect.value = '0';
+  elBirthPicker.value = '';
+  setBirthHint('ok');
   setExpiry('from_run');
   setRate('');
   setCalc('');
@@ -1508,6 +1678,19 @@ $('btn-rrn-eye').addEventListener('click', function(){
 elName.addEventListener('input', onNameInput);
 elBirth.addEventListener('input', onBirthInput);
 elBirth.addEventListener('change', onBirthInput);
+$('btn-birth-cal').addEventListener('click', openBirthPicker);
+elBirthPicker.addEventListener('input', onBirthPickerChange);
+elBirthPicker.addEventListener('change', onBirthPickerChange);
+elBankSelect.addEventListener('change', function(){
+  syncVisibility();
+  if (elBankSelect.value === '기타') { try { elBankOther.focus(); } catch (_) {} }
+  refresh();
+});
+elGraceSelect.addEventListener('change', function(){
+  syncVisibility();
+  if (elGraceSelect.value === 'direct') { try { elGraceMonths.focus(); } catch (_) {} }
+  refresh();
+});
 elRrn1.addEventListener('input', onRrn1Input);
 elRrn2.addEventListener('input', onRrn2Input);
 elPhone.addEventListener('input', onPhoneInput);
@@ -1794,7 +1977,7 @@ async function generatePdf(){
   var plan = computePlan(c);
   var missing = [];
   if (!v.name) missing.push('성명');
-  if (!isValidDate(v.birth) && !plan.rrnComplete) missing.push('생년월일 (달력)');
+  if (!isValidDate(v.birth) && !plan.rrnComplete) missing.push('생년월일');
   if ((digitsOnly(elRrn1.value).length > 0 || digitsOnly(elRrn2.value).length > 0) && !plan.rrnComplete) missing.push('주민등록번호 13자리 (앞 6 + 뒤 7)');
   if (!v.phone) missing.push('연락처');
   if (!v.addr) missing.push('주소');
@@ -1897,6 +2080,7 @@ $('btn-save-autofill').addEventListener('click', function(){
 });
 
 /* ---------- 시작 ---------- */
+if (typeof elBirthPicker.showPicker !== 'function') elBirthPicker.classList.add('no-sp');
 elDate.value = todayIso();
 elRelation.value = '본인';
 syncVisibility();
