@@ -492,6 +492,22 @@ html.addr-open,html.addr-open body{overflow:hidden;}
               <button type="button" class="btn" id="btn-today">오늘</button>
             </div>
           </div>
+          <div class="field">
+            <label id="lb-loantype">대출 구분</label>
+            <div class="seg" role="group" aria-labelledby="lb-loantype">
+              <button type="button" data-loantype="신규" aria-pressed="true">신규 대출</button>
+              <button type="button" data-loantype="대환" aria-pressed="false">대환 대출</button>
+            </div>
+            <p class="hint">1쪽 「대출금 수령」의 <b>□ 신규 대출 / □ 대환 대출</b> 중 고른 쪽에 체크돼요.</p>
+          </div>
+          <div class="field">
+            <label id="lb-payday">CMS 희망 납부일</label>
+            <div class="chips" role="group" aria-labelledby="lb-payday" id="payday-chips"></div>
+            <div class="mini-row" id="payday-direct-wrap" hidden>
+              <input class="inp" id="f-payday" type="text" inputmode="numeric" autocomplete="off" maxlength="2" placeholder="1~31" aria-label="CMS 납부일 (일)">
+            </div>
+            <p class="hint">3쪽 CMS 출금이체 신청서 <b>「납부일: 매월 ○○일」</b>에 들어가요. 작성일 = 대출개시일이면 「실행일과 같은 날」을 고르면 돼요.</p>
+          </div>
 
           <h3 class="subhead">④ 대출기간</h3>
           <div class="field">
@@ -603,7 +619,7 @@ html.addr-open,html.addr-open body{overflow:hidden;}
       <section class="card" aria-labelledby="h-prev" hidden>
         <h2 id="h-prev">자동 연동 미리보기</h2>
         <p class="sub">입력한 값이 7쪽 PDF의 어디에 들어가는지 바로 보여줘요.</p>
-        <div class="count-row" aria-live="polite"><b id="cnt-now">0</b><span>/ 63칸 자동 기입</span></div>
+        <div class="count-row" aria-live="polite"><b id="cnt-now">0</b><span>/ 76칸 자동 기입</span></div>
         <div class="badges" id="badges">
           <span class="badge" data-b="name">이름 <b>10곳</b></span>
           <span class="badge" data-b="birth">생년월일·주민번호 <b>2곳</b></span>
@@ -619,29 +635,38 @@ html.addr-open,html.addr-open body{overflow:hidden;}
           <span class="badge" data-b="rate">이자율 <b>6곳</b></span>
           <span class="badge" data-b="late">지연배상금 <b>1곳</b></span>
           <span class="badge" data-b="calc">이자계산 <b>1곳</b></span>
-          <span class="badge" data-b="repay">상환방법 <b>2곳</b></span>
+          <span class="badge" data-b="repay">상환방법 <b>3곳</b></span>
+          <span class="badge" data-b="base">기본 체크 <b>4곳</b></span>
+          <span class="badge" data-b="cmsday">CMS 납부일 <b>1곳</b></span>
+          <span class="badge" data-b="debt">채무금액 <b>2곳</b></span>
+          <span class="badge" data-b="due">변제기일 <b>4곳</b></span>
+          <span class="badge" data-b="benef">보험 수익자 <b>1곳</b></span>
         </div>
 
         <h3 class="subhead">쪽별 적용</h3>
         <ul class="pglist">
-          <li class="pgrow"><span class="pgchip">1쪽</span><div class="pt"><div class="pt-top"><b>대출거래 약정서 1</b><span class="cnt" id="cnt-p1">자동 12 · 서명 1</span></div><p>성명 · 주민등록번호(생년월일) · 주소 · 계좌 3칸(은행·번호·예금주) · 작성일 · 대출과목 · 대출금액 2칸 · ④ 대출기간 · ⑤ 이자율 · ⑦ 지연배상금 · ⑧ 계산방법 · ⑩ 상환방법</p></div></li>
-          <li class="pgrow"><span class="pgchip">2쪽</span><div class="pt"><div class="pt-top"><b>대출거래 약정서 2</b><span class="cnt">자동 1</span></div><p>제4조 특약 「본 인」 성명</p></div></li>
-          <li class="pgrow"><span class="pgchip">3쪽</span><div class="pt"><div class="pt-top"><b>CMS 출금이체 신청서</b><span class="cnt">자동 13 · 동의 2 · 서명 1</span></div><p>신청인·예금주 이름 3칸 · 연락처 4칸 · 은행·계좌번호·관계 · 작성일</p></div></li>
-          <li class="pgrow"><span class="pgchip">4쪽</span><div class="pt"><div class="pt-top"><b>채무이행각서</b><span class="cnt" id="cnt-p4">자동 7 · 서명 1</span></div><p>대표자 성명 2칸 · 연락처 · 주소 · 작성일 · (개인사업자) 기업명·사업자등록번호 · 하단 기업(해당자) · 하단 사업자등록번호/주민등록번호</p></div></li>
-          <li class="pgrow"><span class="pgchip">5쪽</span><div class="pt"><div class="pt-top"><b>보험 가입동의서 1</b><span class="cnt">자동 7 · 확인 4</span></div><p>피보험자 성명 3칸 · 주민등록번호(생년월일) · 작성일</p></div></li>
+          <li class="pgrow"><span class="pgchip">1쪽</span><div class="pt"><div class="pt-top"><b>대출거래 약정서 1</b><span class="cnt" id="cnt-p1">자동 16 · 서명 2</span></div><p>성명 · 주민등록번호(생년월일) · 주소 · 계좌 3칸(은행·번호·예금주) · 작성일 · 대출과목 · 대출금액 2칸 · 신규/대환 · ④ 대출기간 · ⑤ 이자율 · ⑦ 지연배상금 · ⑧ 계산방법 · ⑨ 실행방법 · ⑩ 선택납입일·상환방법 · ⑪ 원단위</p></div></li>
+          <li class="pgrow"><span class="pgchip">2쪽</span><div class="pt"><div class="pt-top"><b>대출거래 약정서 2</b><span class="cnt">자동 1 · 서명 1</span></div><p>제4조 특약 「본 인」 성명</p></div></li>
+          <li class="pgrow"><span class="pgchip">3쪽</span><div class="pt"><div class="pt-top"><b>CMS 출금이체 신청서</b><span class="cnt">자동 14 · 동의 2 · 서명 1</span></div><p>신청인·예금주 이름 3칸 · 연락처 4칸 · 은행·계좌번호·관계 · 작성일 · <b>납부일(매월 ○○일)</b></p></div></li>
+          <li class="pgrow"><span class="pgchip">4쪽</span><div class="pt"><div class="pt-top"><b>채무이행각서</b><span class="cnt" id="cnt-p4">자동 13 · 서명 1</span></div><p>대표자 성명 2칸 · 연락처 · 주소 · 작성일 · (개인사업자) 기업명·사업자등록번호 · 하단 기업(해당자) · 하단 사업자등록번호/주민등록번호 · <b>채무금액 2칸 · 변제기일 · 서약문 날짜 3칸</b></p></div></li>
+          <li class="pgrow"><span class="pgchip">5쪽</span><div class="pt"><div class="pt-top"><b>보험 가입동의서 1</b><span class="cnt">자동 8 · 확인 4 · 서명 2</span></div><p>피보험자 성명 3칸 · 주민등록번호(생년월일) · 작성일 · <b>보험금 수익자-2 「법정상속인」 체크</b></p></div></li>
           <li class="pgrow"><span class="pgchip">6쪽</span><div class="pt"><div class="pt-top"><b>개인(신용)정보 동의서 1</b><span class="cnt">동의 2</span></div><p>자동 기입 없음 — 고객 동의만</p></div></li>
           <li class="pgrow"><span class="pgchip">7쪽</span><div class="pt"><div class="pt-top"><b>개인(신용)정보 동의서 2</b><span class="cnt">자동 4 · 동의 3 · 서명 1</span></div><p>피보험자 성명 · 작성일</p></div></li>
         </ul>
 
-        <h3 class="subhead">고객이 페이싸인에서 하는 일 — 15칸</h3>
-        <p class="sub">서명 4곳은 <b>매번 고객이 직접 서명</b>해요(사전 기입·대리 서명 없음). 동의·확인 11칸은 고객이 체크합니다.</p>
+        <h3 class="subhead">고객이 페이싸인에서 하는 일 — 19칸</h3>
+        <p class="sub">서명 8곳은 <b>매번 고객이 직접 서명</b>해요(사전 기입·대리 서명 없음). 동의·확인 11칸은 고객이 체크합니다.<br>2쪽 제3조(대출금 수령위임)·본인확인 및 자서확인(직원)은 고객 서명 대상에서 뺐어요.</p>
         <div class="chkgroup">
-          <h3>서명 4곳<span>매번 직접</span></h3>
+          <h3>서명 8곳<span>매번 직접</span></h3>
           <ul class="chklist">
-            <li class="chkitem"><span class="chktag sign">서명</span><span class="lbl">본인(채무자) 서명</span><span class="pg">1쪽</span></li>
-            <li class="chkitem"><span class="chktag sign">서명</span><span class="lbl">CMS 신청인 서명</span><span class="pg">3쪽</span></li>
-            <li class="chkitem"><span class="chktag sign">서명</span><span class="lbl">채무이행각서 대표자 서명</span><span class="pg">4쪽</span></li>
-            <li class="chkitem"><span class="chktag sign">서명</span><span class="lbl">보험 피보험자 서명</span><span class="pg">7쪽</span></li>
+            <li class="chkitem"><span class="chktag sign">서명</span><span class="lbl">본인(채무자) 서명 — 「(서명 또는 인)」 우측 여백</span><span class="pg">1쪽</span></li>
+            <li class="chkitem"><span class="chktag sign">서명</span><span class="lbl">대출금 수령 예금주 서명 — 예금주 성명 우측</span><span class="pg">1쪽</span></li>
+            <li class="chkitem"><span class="chktag sign">서명</span><span class="lbl">제4조 특약사항 본인 서명 — 「(인 또는 서명)」 우측</span><span class="pg">2쪽</span></li>
+            <li class="chkitem"><span class="chktag sign">서명</span><span class="lbl">CMS 신청인 서명 — 「인 또는 서명」 우측 여백</span><span class="pg">3쪽</span></li>
+            <li class="chkitem"><span class="chktag sign">서명</span><span class="lbl">채무이행각서 대표자 서명 — 「(인)」 우측 여백</span><span class="pg">4쪽</span></li>
+            <li class="chkitem"><span class="chktag sign">서명</span><span class="lbl">보험 피보험자(좌) 서명 — 「(인)」 우측</span><span class="pg">5쪽</span></li>
+            <li class="chkitem"><span class="chktag sign">서명</span><span class="lbl">보험 피보험자(우) 서명 — 「(인)」 우측</span><span class="pg">5쪽</span></li>
+            <li class="chkitem"><span class="chktag sign">서명</span><span class="lbl">보험 피보험자 서명 — 「(인)」 우측 여백</span><span class="pg">7쪽</span></li>
           </ul>
         </div>
         <div class="chkgroup">
@@ -713,8 +738,8 @@ html.addr-open,html.addr-open body{overflow:hidden;}
       <section class="card" aria-labelledby="h-guide" hidden>
         <h2 id="h-guide">보내는 순서</h2>
         <ol class="steps">
-          <li><div><b>7쪽 PDF 만들기</b> — 위 「7쪽 PDF 만들기」 → 「PDF 저장 · 공유」로 파일 저장. 서명 4곳은 비어 있어요.</div></li>
-          <li><div><b>페이싸인에 올리기</b> — <code>paysign documents create --pdf &lt;PDF&gt; --fields work/paysign_simplified_fields.json</code> (동의 11 + 서명 4)</div></li>
+          <li><div><b>7쪽 PDF 만들기</b> — 위 「7쪽 PDF 만들기」 → 「PDF 저장 · 공유」로 파일 저장. 서명 8곳은 비어 있어요.</div></li>
+          <li><div><b>페이싸인에 올리기</b> — <code>paysign documents create --pdf &lt;PDF&gt; --fields work/paysign_field_map_v2.json</code> (동의 11 + 서명 8 = 19칸)</div></li>
           <li><div><b>견적 확인 → 발송</b> — 견적에 본인확인 <code>--verify-identity</code> 기본 포함. 발송은 포인트가 나가고 되돌릴 수 없어요.</div></li>
           <li><div><b>서명 완료 후 30일 안에</b> — 서명본 PDF를 내려받아 백업하세요.</div></li>
         </ol>
@@ -755,7 +780,7 @@ var PREFILL = [
   [4,399,258,104,35,'phone'],[3,162,271,121,24,'phone'],[3,415,271,121,24,'phone'],
   [3,161,309,121,24,'phone'],[3,415,309,121,24,'phone'],
   [1,140,178,305,24,'addr'],[4,214,296,292,21,'addr'],
-  [1,115,219,103,24,'bank'],[1,237,220,164,24,'acct'],[1,423,219,74,24,'holder'],
+  [1,115,219,103,24,'bank'],[1,237,220,164,24,'acct'],[1,392,219,58,24,'holder'],
   [3,161,252,121,24,'bank'],[3,415,253,121,24,'acct'],[3,165,233,113,24,'holder'],
   [3,415,290,121,24,'relation']
 ];
@@ -798,9 +823,23 @@ var T = {
   gracePI:        {cx:249.95, base:689.5, maxw:24},
   chkGraceP:      [148.8, 712.4],   // ⑩ 거치방법 □ ( )개월 후 원금균등
   graceP:         {cx:249.9,  base:715.4, maxw:24},
-  chkGraceNone:   [148.8, 738.4]    // ⑩ 거치방법 □ 해당사항 없음
+  chkGraceNone:   [148.8, 738.4],   // ⑩ 거치방법 □ 해당사항 없음
+  chkExec:        [117.0, 613.85],  // ⑨ □ 대출개시일에 전액 실행합니다
+  chkPayDay:      [148.8, 636.3],   // ⑩ 선택납입일 □ 대출실행일로부터 매 1개월이 되는 날
+  chkUnit:        [117.0, 757.7]    // ⑪ □ 원단위로 합니다
 };
 var CHECK_SIZE = 10.5;
+/* 1쪽 대출금 수령 □ 신규 대출 / □ 대환 대출 (기본 신규) */
+var LOAN_TYPE_CHECK = {'신규':[43.1,230.15],'대환':[43.1,279.45]};
+/* 3쪽 CMS 납부일 「매월 ○○일」 · 4쪽 각서 채무금액·변제기일·서약문 · 5쪽 이익자-2 체크 */
+var CMS_PAYDAY = {page:3, cx:228.1, base:340.5, maxw:16};
+var P4_AMOUNT_K = {page:4, cx:306.0, base:330.3, maxw:74};
+var P4_AMOUNT_D = {page:4, cx:423.35, base:330.3, maxw:84};
+var P4_DUE_BOX = {page:4, x:214, y:338.6, w:190, h:18};
+var P4_SENT_Y = {cx:143.3, base:439.3, maxw:60};
+var P4_SENT_M = {cx:199.9, base:439.3, maxw:22};
+var P4_SENT_D = {cx:235.55, base:439.3, maxw:22};
+var P5_BENEF_CHECK = [358.5, 405.75];
 /* 4쪽 채무이행각서 — 개인사업자 기업명·사업자번호 / 하단 기업(해당자)·사업자등록번호 또는 주민등록번호 */
 var BIZ = {
   p4Name:      {page:4, x:213, y:236.7, w:108, h:20},
@@ -809,12 +848,16 @@ var BIZ = {
   p4NumberLine:{page:4, x:315, y:549.8, w:180, h:20}
 };
 
-/* 페이싸인 15칸 필드정의서 (work/paysign_simplified_fields.json 그대로) */
+/* 페이싸인 19칸 필드정의서 (work/paysign_field_map_v2.json 그대로) — 서명 8 + 동의·확인 11 */
 var PAYSIGN_FIELDS = [
-  {"type":"signature","page":1,"x":272,"y":152,"w":57,"h":20,"required":true,"label":"본인(채무자) 서명"},
-  {"type":"signature","page":3,"x":481,"y":677,"w":47,"h":23,"required":true,"label":"CMS 신청인 서명"},
-  {"type":"signature","page":4,"x":406,"y":569,"w":46,"h":40,"required":true,"label":"채무이행각서 대표자 서명"},
-  {"type":"signature","page":7,"x":457,"y":769,"w":49,"h":40,"required":true,"label":"보험 피보험자 서명"},
+  {"type":"signature","page":1,"x":440,"y":155,"w":84,"h":22,"required":true,"label":"1쪽 본인(채무자) 서명 — 「(서명 또는 인)」 우측 여백"},
+  {"type":"signature","page":1,"x":455,"y":219,"w":42,"h":20,"required":true,"label":"1쪽 대출금 수령 예금주 서명 — 예금주 성명 우측·「(서명 또는 인)」 좌측"},
+  {"type":"signature","page":2,"x":244,"y":389,"w":39,"h":19,"required":true,"label":"2쪽 제4조 특약사항 본인 서명 — 「(인 또는 서명)」 우측"},
+  {"type":"signature","page":3,"x":552,"y":677,"w":40,"h":22,"required":true,"label":"3쪽 CMS 출금이체 신청인 서명 — 「인 또는 서명」 우측 여백"},
+  {"type":"signature","page":4,"x":438,"y":569,"w":80,"h":22,"required":true,"label":"4쪽 채무이행각서 대표자 서명 — 「(인)」 우측 여백"},
+  {"type":"signature","page":5,"x":310,"y":777,"w":35,"h":20,"required":true,"label":"5쪽 보험 피보험자(좌) 서명 — 「(인)」 우측"},
+  {"type":"signature","page":5,"x":528,"y":777,"w":34,"h":20,"required":true,"label":"5쪽 보험 피보험자(우) 서명 — 「(인)」 우측"},
+  {"type":"signature","page":7,"x":490,"y":775,"w":68,"h":28,"required":true,"label":"7쪽 보험 피보험자 서명 — 「(인)」 우측 여백"},
   {"type":"checkbox","page":3,"x":439,"y":440,"w":12,"h":17,"required":true,"label":"CMS 개인정보 수집·이용 동의함"},
   {"type":"checkbox","page":3,"x":441,"y":591,"w":12,"h":17,"required":true,"label":"CMS 개인정보 제3자 제공 동의함"},
   {"type":"checkbox","page":5,"x":305,"y":118,"w":12,"h":17,"required":true,"label":"보험 1. 보험가입·보험수익자 지정 동의 확인"},
@@ -830,8 +873,9 @@ var PAYSIGN_FIELDS = [
 
 var TERM_CHIPS = [['6','6개월'],['12','12개월'],['24','24개월'],['36','36개월'],['60','60개월'],['direct','직접입력']];
 var REPAY_CHIPS = [['원리금균등','원리금균등 분할상환'],['원금균등','원금균등 분할상환'],['만기일시','만기일시 상환']];
-var BADGE_MAX = {name:10,birth:2,phone:5,addr:2,acct:6,relation:1,date:15,subject:1,amount:2,biz:4,term:5,rate:6,late:1,calc:1,repay:2};
-var TOTAL_MAX = 63;
+var PAYDAY_CHIPS = [['5','5일'],['10','10일'],['15','15일'],['20','20일'],['25','25일'],['run','실행일과 같은 날'],['direct','직접입력']];
+var BADGE_MAX = {name:10,birth:2,phone:5,addr:2,acct:6,relation:1,date:15,subject:1,amount:2,biz:4,term:5,rate:6,late:1,calc:1,repay:3,base:4,cmsday:1,debt:2,due:4,benef:1};
+var TOTAL_MAX = 76;
 
 /* ---------- 유틸 ---------- */
 function $(id){ return document.getElementById(id); }
@@ -954,10 +998,12 @@ function buildChips(boxId, attr, items){
 }
 buildChips('term-chips', 'data-term', TERM_CHIPS);
 buildChips('repay-chips', 'data-repay', REPAY_CHIPS);
+buildChips('payday-chips', 'data-payday', PAYDAY_CHIPS);
+setPressed('[data-payday]', 'data-payday', '15');
 
 /* ---------- 선택 상태 ---------- */
-var SEG_ATTRS = ['data-subject','data-rate','data-calc','data-entity','data-expiry'];
-var CHIP_ATTRS = ['data-term','data-repay'];
+var SEG_ATTRS = ['data-subject','data-rate','data-calc','data-entity','data-expiry','data-loantype'];
+var CHIP_ATTRS = ['data-term','data-repay','data-payday'];
 function currentPressed(sel, attr){
   var el = document.querySelector(sel + '[aria-pressed="true"]');
   return el ? (el.getAttribute(attr) || '') : '';
@@ -973,6 +1019,7 @@ function syncVisibility(){
   $('bank-other-wrap').hidden = elBankSelect.value !== '기타';
   $('term-direct-wrap').hidden = currentPressed('[data-term]', 'data-term') !== 'direct';
   $('expiry-date-wrap').hidden = (currentPressed('[data-expiry]', 'data-expiry') || 'from_run') !== 'date';
+  $('payday-direct-wrap').hidden = currentPressed('[data-payday]', 'data-payday') !== 'direct';
   $('var3m-wrap').hidden = currentPressed('[data-rate]', 'data-rate') !== '변동';
   $('grace-wrap').hidden = currentPressed('[data-repay]', 'data-repay') === '만기일시';
   $('grace-direct-wrap').hidden = (elGraceSelect.value || '0') !== 'direct';
@@ -1000,6 +1047,13 @@ function collect(){
   var expiryMode = currentPressed('[data-expiry]', 'data-expiry') || 'from_run';
   var rateType = currentPressed('[data-rate]', 'data-rate');
   var repayMethod = currentPressed('[data-repay]', 'data-repay');
+  var loanType = currentPressed('[data-loantype]', 'data-loantype') || '신규';
+  var paydaySel = currentPressed('[data-payday]', 'data-payday') || '15';
+  var payDay = 0;
+  if (paydaySel === 'direct') payDay = parseInt(digitsOnly(val('f-payday')), 10) || 0;
+  else if (paydaySel === 'run') payDay = isValidDate(val('f-date')) ? parseInt(val('f-date').slice(8, 10), 10) : 0;
+  else payDay = parseInt(paydaySel, 10) || 0;
+  if (payDay < 1 || payDay > 31) payDay = 0;
   var graceSel = elGraceSelect.value || '0';
   var graceMonths = graceSel === 'direct' ? (parseInt(digitsOnly(val('f-grace-months')), 10) || 0) : (parseInt(graceSel, 10) || 0);
   if (graceMonths < 1 || graceMonths > 120) graceMonths = 0;
@@ -1036,7 +1090,9 @@ function collect(){
     late_fee_6pct: $('cb-late').checked,
     calc_unit: currentPressed('[data-calc]', 'data-calc'),
     repay_method: repayMethod,
-    grace_months: graceMonths
+    grace_months: graceMonths,
+    loan_type: loanType,
+    pay_day: payDay
   };
   return { values: values, loan: loan };
 }
@@ -1046,6 +1102,11 @@ function termFills(l){
   var checks = [], texts = [];
   function chk(g, c){ checks.push({g:g, c:c}); }
   function txt(g, t, spec){ texts.push({g:g, t:t, cx:spec.cx, base:spec.base, maxw:spec.maxw}); }
+  // 1쪽 대출금 수령 구분 — 신규 대출(기본) / 대환 대출 · ⑨ 실행방법 · ⑩ 선택납입일 · ⑪ 원단위
+  chk('base', LOAN_TYPE_CHECK[l.loan_type === '대환' ? '대환' : '신규']);
+  chk('base', T.chkExec);
+  chk('base', T.chkPayDay);
+  chk('base', T.chkUnit);
   // ④ 대출기간
   if (l.start_equals_run) chk('term', T.chkStart);
   if (l.expiry_mode === 'from_run' && l.term_months > 0) {
@@ -1071,21 +1132,23 @@ function termFills(l){
   // ⑧ 이자 및 지연배상금 계산방법
   if (l.calc_unit === '일') chk('calc', T.chkDaily);
   else if (l.calc_unit === '월') chk('calc', T.chkMonthly);
-  // ⑩ 원금 및 이자의 상환방법
+  // ⑩ 원금 및 이자의 상환방법 — 상환방법은 항상 체크, 거치기간이 있으면 거치방법 줄도 체크
   if (l.repay_method) {
     var gm = l.grace_months;
     if (l.repay_method === '만기일시') {
       chk('repay', T.chkRepayBullet);
       chk('repay', T.chkGraceNone);
-    } else if (!gm) {
-      chk('repay', l.repay_method === '원리금균등' ? T.chkRepayPI : T.chkRepayP);
-      chk('repay', T.chkGraceNone);
     } else {
-      chk('repay', l.repay_method === '원리금균등' ? T.chkGracePI : T.chkGraceP);
-      txt('repay', String(gm), l.repay_method === '원리금균등' ? T.gracePI : T.graceP);
+      chk('repay', l.repay_method === '원리금균등' ? T.chkRepayPI : T.chkRepayP);
+      if (!gm) {
+        chk('repay', T.chkGraceNone);
+      } else {
+        chk('repay', l.repay_method === '원리금균등' ? T.chkGracePI : T.chkGraceP);
+        txt('repay', String(gm), l.repay_method === '원리금균등' ? T.gracePI : T.graceP);
+      }
     }
   }
-  var per = {term:0, rate:0, late:0, calc:0, repay:0};
+  var per = {base:0, term:0, rate:0, late:0, calc:0, repay:0};
   checks.forEach(function(c){ per[c.g]++; });
   texts.forEach(function(t){ per[t.g]++; });
   return {checks: checks, texts: texts, per: per, total: checks.length + texts.length};
@@ -1098,6 +1161,7 @@ function computePlan(c){
   var isBiz = v.entity_type === '개인사업자';
   var bizNoOk = /^\d{3}-\d{2}-\d{5}$/.test(v.business_no);
   var tf = termFills(l);
+  var dd = dueDate(l);
   var counts = {
     name: v.name ? 10 : 0,
     birth: birthOk ? 2 : 0,
@@ -1109,11 +1173,32 @@ function computePlan(c){
     subject: l.subject ? 1 : 0,
     amount: l.amount > 0 ? 2 : 0,
     biz: isBiz ? ((v.business_name ? 2 : 0) + (bizNoOk ? 2 : (rrnComplete ? 1 : 0))) : (rrnComplete ? 1 : 0),
-    term: tf.per.term, rate: tf.per.rate, late: tf.per.late, calc: tf.per.calc, repay: tf.per.repay
+    term: tf.per.term, rate: tf.per.rate, late: tf.per.late, calc: tf.per.calc, repay: tf.per.repay,
+    base: tf.per.base,
+    cmsday: (l.pay_day >= 1 && l.pay_day <= 31) ? 1 : 0,
+    debt: l.amount > 0 ? 2 : 0,
+    due: dd ? 4 : 0,
+    benef: 1
   };
   var total = 0;
   Object.keys(counts).forEach(function(k){ total += counts[k]; });
-  return {counts: counts, total: total, per: tf.per, fills: tf, rrnComplete: rrnComplete, bizNoOk: bizNoOk, isBiz: isBiz};
+  return {counts: counts, total: total, per: tf.per, fills: tf, rrnComplete: rrnComplete, bizNoOk: bizNoOk, isBiz: isBiz, due: dd};
+}
+
+/* ---------- 만기일(변제기일) — 대출개시일(작성일) + 총 대출기간 · 말일 보정 ---------- */
+function addMonths(iso, months){
+  if (!isValidDate(iso)) return '';
+  var n = parseInt(months, 10) || 0;
+  if (n < 1 || n > 600) return '';
+  var y = +iso.slice(0,4), m = +iso.slice(5,7) - 1 + n, d = +iso.slice(8,10);
+  var ny = y + Math.floor(m / 12), nm = (m % 12 + 12) % 12 + 1;
+  var last = new Date(ny, nm, 0).getDate();
+  if (d > last) d = last;
+  return ny + '-' + ('0' + nm).slice(-2) + '-' + ('0' + d).slice(-2);
+}
+function dueDate(l){
+  if ((l.expiry_mode || 'from_run') === 'date' && isValidDate(l.expiry_date)) return l.expiry_date;
+  return addMonths(String(l.date || ''), l.term_months);
 }
 
 /* ---------- JSON (주민번호 뒷자리는 항상 마스킹) ---------- */
@@ -1149,7 +1234,7 @@ function paysignPayload(){
   Object.keys(v).forEach(function(k){ safeV[k] = v[k]; });
   safeV.rrn = maskRrn(v.rrn);
   var cmds = [
-    'paysign documents create --title "(사)기업과공동체 통합 대출거래 약정서 - ' + v.name + '" --pdf <자동기입 7쪽 PDF 경로> --fields work/paysign_simplified_fields.json',
+    'paysign documents create --title "(사)기업과공동체 통합 대출거래 약정서 - ' + v.name + '" --pdf <자동기입 7쪽 PDF 경로> --fields work/paysign_field_map_v2.json',
     'paysign documents quote <문서ID> --name "' + v.name + '" --delivery alimtalk --phone ' + phoneDigits + ' --verify-identity',
     'paysign documents send <문서ID> --quote-token <견적토큰>'
   ];
@@ -1160,7 +1245,7 @@ function paysignPayload(){
     loan: l,
     fields: PAYSIGN_FIELDS,
     next_commands: cmds,
-    send_note: '본인확인(--verify-identity) 기본값. 발송은 포인트가 나가고 되돌릴 수 없으므로 견적·확인 뒤에만 실행. 서명 4곳은 고객이 페이싸인에서 직접 서명(사전 기입 없음).',
+    send_note: '본인확인(--verify-identity) 기본값. 발송은 포인트가 나가고 되돌릴 수 없으므로 견적·확인 뒤에만 실행. 서명 8곳(동의 11칸과 합쳐 19칸)은 고객이 페이싸인에서 직접 서명·체크(사전 기입 없음).',
     lifecycle: {
       contract: '계약 체결 — 본인확인 전자서명 약정서. 서명 완료 후 30일 내 서명본 PDF 다운로드·백업 필수.',
       notice: '반환 청구·독촉 등 통지 — 공인전자문서 내용증명(paysign notices, 최대 3쪽 텍스트 전용)으로 분리.'
@@ -1205,9 +1290,9 @@ function update(){
     if (b) b.textContent = (on ? n : (BADGE_MAX[k] || 0)) + '곳';
   });
   cntNow.textContent = String(plan.total);
-  var p1 = 12 + plan.per.term + plan.per.rate + plan.per.late + plan.per.calc + plan.per.repay;
-  $('cnt-p1').textContent = '자동 ' + p1 + ' · 서명 1';
-  $('cnt-p4').textContent = '자동 ' + (7 + plan.counts.biz) + ' · 서명 1';
+  var p1 = 16 + plan.per.term + plan.per.rate + plan.per.late + plan.per.calc + plan.per.repay;
+  $('cnt-p1').textContent = '자동 ' + p1 + ' · 서명 2';
+  $('cnt-p4').textContent = '자동 ' + (13 + plan.counts.biz) + ' · 서명 1';
 
   var amt = c.loan.amount;
   if (amt > 0) {
@@ -1246,7 +1331,7 @@ function renderJsonPanel(kind, keepStatus){
   var obj = kind === 'paysign' ? paysignPayload() : autofillPayload();
   jsonOut.textContent = JSON.stringify(obj, null, 2);
   jsonCap.textContent = kind === 'paysign'
-    ? '페이싸인 발송용 JSON — 15칸 fields · verify_identity: true 포함 · 주민번호 뒷자리는 마스킹'
+    ? '페이싸인 발송용 JSON — 19칸 fields(서명 8 + 동의 11) · verify_identity: true 포함 · 주민번호 뒷자리는 마스킹'
     : '기입 데이터 JSON — work/autofill_demo.py --data 에 넣는 값 · 주민번호 뒷자리는 마스킹됨';
   if (!keepStatus) {
     setCopyStatus('', '상자를 탭하면 전체가 선택돼요. 길게 눌러 「복사」를 누르세요. (주민번호 뒷자리는 가려져 있어요)');
@@ -1549,12 +1634,12 @@ function onNameInput(){
 }
 
 /* ---------- 선택 버튼 ---------- */
-document.querySelectorAll('[data-subject],[data-rate],[data-calc],[data-entity],[data-expiry]').forEach(function(b){
+document.querySelectorAll('[data-subject],[data-rate],[data-calc],[data-entity],[data-expiry],[data-loantype]').forEach(function(b){
   b.addEventListener('click', function(){
     var attr = SEG_ATTRS.filter(function(a){ return b.hasAttribute(a); })[0];
     if (!attr) return;
     var cur = b.getAttribute('aria-pressed') === 'true';
-    if (cur && (attr === 'data-expiry' || attr === 'data-entity')) return;   // 항상 하나는 선택
+    if (cur && (attr === 'data-expiry' || attr === 'data-entity' || attr === 'data-loantype')) return;   // 항상 하나는 선택
     setPressed('[' + attr + ']', attr, cur ? '' : b.getAttribute(attr));
     if (attr === 'data-rate' && currentPressed('[data-rate]', 'data-rate') !== '변동') $('cb-var3m').checked = false;
     syncVisibility();
@@ -1609,6 +1694,9 @@ $('btn-sample').addEventListener('click', function(){
   elRelation.value = '본인';
   elAmount.value = '5,000,000';
   elDate.value = todayIso();
+  setChipOn('data-loantype', '신규');
+  setChipOn('data-payday', '15');
+  $('f-payday').value = '';
   setSubject('주거');
   setChipOn('data-term', '12');
   elTermMonths.value = '';
@@ -1642,6 +1730,9 @@ $('btn-reset').addEventListener('click', function(){
   elRelation.value = '본인';
   elDate.value = todayIso();
   holderTouched = false;
+  setChipOn('data-loantype', '신규');
+  setChipOn('data-payday', '15');
+  $('f-payday').value = '';
   setEntity('개인');
   setSubject('');
   elBankSelect.value = '';
@@ -1704,6 +1795,7 @@ elDate.addEventListener('input', onDateInput);
 elDate.addEventListener('change', onDateInput);
 elExpiryDate.addEventListener('input', refresh);
 elExpiryDate.addEventListener('change', refresh);
+$('f-payday').addEventListener('input', function(){ onDigitsInput($('f-payday'), 2); });
 elHolder.addEventListener('input', function(){ holderTouched = true; refresh(); });
 [elBankOther, elAcct, elRelation, elBizName].forEach(function(el){
   el.addEventListener('input', refresh);
@@ -1943,13 +2035,33 @@ async function buildPdf(c){
     putCenter(AMOUNT_D.page - 1, AMOUNT_D.cx, AMOUNT_D.base, l.amount.toLocaleString('en-US'), 10, AMOUNT_D.maxw);
   }
 
-  // 1쪽 ④⑤⑦⑧⑩ 대출조건 체크 · 숫자
+  // 1쪽 ④⑤⑦⑧⑩ 대출조건 체크 · 숫자 (+ 신규/대환 · ⑨ 실행방법 · ⑩ 선택납입일 · ⑪ 원단위)
   plan.fills.checks.forEach(function(c0){
     putCenter(0, c0.c[0], c0.c[1] + CHECK_SIZE * 0.36, '✓', CHECK_SIZE, null);
   });
   plan.fills.texts.forEach(function(t){
     putCenter(0, t.cx, t.base, t.t, 10, t.maxw);
   });
+
+  // 3쪽 CMS 납부일 — 「매월 ○○일」
+  if (l.pay_day >= 1 && l.pay_day <= 31) {
+    putCenter(CMS_PAYDAY.page - 1, CMS_PAYDAY.cx, CMS_PAYDAY.base, String(l.pay_day), 10, CMS_PAYDAY.maxw);
+  }
+
+  // 4쪽 채무이행각서 — 채무금액 2칸(한글·숫자) · 변제기일 · 서약문 날짜 3칸
+  if (l.amount > 0) {
+    putCenter(P4_AMOUNT_K.page - 1, P4_AMOUNT_K.cx, P4_AMOUNT_K.base, kAmt, 10, P4_AMOUNT_K.maxw);
+    putCenter(P4_AMOUNT_D.page - 1, P4_AMOUNT_D.cx, P4_AMOUNT_D.base, l.amount.toLocaleString('en-US'), 10, P4_AMOUNT_D.maxw);
+  }
+  if (plan.due) {
+    put(P4_DUE_BOX.page - 1, P4_DUE_BOX.x, P4_DUE_BOX.y, P4_DUE_BOX.w, P4_DUE_BOX.h, plan.due, 10.5);
+    putCenter(3, P4_SENT_Y.cx, P4_SENT_Y.base, plan.due.slice(0,4), 10, P4_SENT_Y.maxw);
+    putCenter(3, P4_SENT_M.cx, P4_SENT_M.base, String(+plan.due.slice(5,7)), 10, P4_SENT_M.maxw);
+    putCenter(3, P4_SENT_D.cx, P4_SENT_D.base, String(+plan.due.slice(8,10)), 10, P4_SENT_D.maxw);
+  }
+
+  // 5쪽 보험금 수익자-2 — 법정상속인 ( ✓ )
+  putCenter(4, P5_BENEF_CHECK[0], P5_BENEF_CHECK[1] + CHECK_SIZE * 0.36, '✓', CHECK_SIZE, null);
 
   // 4쪽 채무이행각서 — 개인사업자 기업명·사업자등록번호 / 하단 번호 칸
   if (plan.isBiz) {
@@ -2001,7 +2113,7 @@ async function generatePdf(){
     var fname = '기업과공동체_대출약정서_' + safeFilePart(v.name) + '_' + l.date.replace(/-/g, '') + '.pdf';
     pdfDl.setAttribute('href', pdfUrl);
     pdfDl.setAttribute('download', fname);
-    pdfMeta.textContent = (res.bytes.length / 1048576).toFixed(2) + 'MB · 7쪽 · ' + res.filled + '칸 자동 기입 · 서명 4곳은 비어 있음';
+    pdfMeta.textContent = (res.bytes.length / 1048576).toFixed(2) + 'MB · 7쪽 · ' + res.filled + '칸 자동 기입 · 서명 8곳은 비어 있음';
     pdfResult.hidden = false;
     /* 바로 제출 버튼이 PDF 바이트를 그대로 쓸 수 있게 보관 (입력값이 바뀌면 invalidatePdf에서 비움) */
     pdfBytes = res.bytes;
