@@ -225,6 +225,19 @@ code{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;fo
 @media (max-width:340px){ .submit .btns{grid-template-columns:minmax(0,1fr);} }
 .submit .status{font-size:13px;color:var(--quiet);}
 
+/* 바로 제출 (Google Apps Script 웹 앱 — GAS_SUBMIT_URL이 채워지면 켜짐) */
+.gas-submit{margin-top:14px;padding:14px;border-radius:16px;background:var(--tint);display:flex;flex-direction:column;gap:10px;}
+.gas-submit .btn{width:100%;min-width:0;min-height:50px;font-size:15px;}
+.gas-submit .desc{margin:0;font-size:13px;line-height:1.5;color:var(--quiet);}
+.gas-submit .desc b{color:var(--text);font-weight:700;}
+.gas-submit .status{font-size:13px;color:var(--quiet);}
+.gas-submit .status.ok{color:var(--green);}
+.gas-submit .status.err{color:var(--red);}
+/* 허니팟 — 사람에게는 보이지 않는 칸 (봇만 채움) */
+.hp{position:absolute;width:1px;height:1px;padding:0;margin:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;}
+.hp label{display:block;width:1px;height:1px;overflow:hidden;font-size:0;line-height:0;}
+.hp input{display:block;width:1px;height:1px;min-height:0;padding:0;border:0;opacity:0;font-size:1px;}
+
 pre.json{margin:0;padding:12px;border-radius:12px;background:var(--card);font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.5;white-space:pre-wrap;word-break:break-all;color:var(--text);max-height:280px;overflow:auto;-webkit-user-select:text;user-select:text;cursor:text;}
 .jsonbox{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;background:var(--fill);}
 .json-cap{margin:0;font-size:13px;font-weight:700;color:var(--text);line-height:1.4;}
@@ -530,6 +543,15 @@ pre.json{margin:0;padding:12px;border-radius:12px;background:var(--card);font-fa
             <p><b>7쪽 PDF가 준비됐어요</b><span class="meta" id="pdf-meta"></span></p>
             <a class="btn primary" id="pdf-dl" href="#" download="약정서.pdf">PDF 저장 · 공유</a>
           </div>
+          <div class="hp" aria-hidden="true">
+            <label for="f-website">웹사이트 (비워 두세요)</label>
+            <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="gas-submit" id="gas-submit" hidden>
+            <button type="button" class="btn primary" id="btn-gas-submit">🚀 bsen.loan으로 바로 제출</button>
+            <p class="desc">7쪽 PDF를 만들어 두면 버튼 한 번으로 <b>bsen.loan@gmail.com</b> 수신함에 자동 첨부 발송돼요. 주민등록번호는 PDF 안에만 들어가고 메일 본문에는 들어가지 않아요. 한 번 보내면 끝 — 같은 PDF를 다시 보내면 메일이 한 통 더 들어가요.</p>
+            <p class="status" id="gas-status" role="status" aria-live="polite"></p>
+          </div>
           <div class="submit" id="submit-box" aria-labelledby="h-submit">
             <h3 id="h-submit">완성된 PDF 제출처: <span class="mail">bsen.loan@gmail.com</span></h3>
             <p class="desc">PDF를 저장한 뒤 아래 버튼으로 메일을 열어 첨부·전송해 주세요. (제목 예: [대출약정서] 성함 / 본문에 이름·연락처·생년월일 기재)</p>
@@ -769,6 +791,7 @@ var pdfStatus = $('pdf-status'), pdfResult = $('pdf-result'), pdfMeta = $('pdf-m
 var copyStatus = $('copy-status'), jsonPanel = $('json-panel'), jsonOut = $('json-out'), jsonCap = $('json-cap');
 var holderTouched = false;
 var pdfUrl = null;
+var pdfBytes = null, pdfName = '';
 var currentJsonKind = '';
 
 /* ---------- 칩 그리기 ---------- */
@@ -1113,6 +1136,116 @@ btnMail.addEventListener('click', function(){
   setSubmitStatus('', '메일 앱이 열리고 있어요. PDF 파일을 첨부하고 본문에 이름·연락처·생년월일을 적어 보내 주세요.');
 });
 
+/* ---------- 바로 제출 (Google Apps Script 웹 앱) ---------- */
+/* ▼ SETUP.md를 마치고 받은 https://script.google.com/macros/s/.../exec 주소를 따옴표 안에 붙여넣으면
+     「🚀 bsen.loan으로 바로 제출」 버튼이 켜져요. 비워 두면 버튼이 숨겨지고 기존 메일 방식만 보여요. */
+var GAS_SUBMIT_URL = 'https://script.google.com/macros/s/AKfycbz6t72dSrzorj7GAZFqNDl9uox_LjYktz06XkijGEiKoVLD6n0KDJJe3MOi5pu0kqJ2/exec';
+var GAS_SUCCESS_TEXT = '제출 완료! 담당자 확인 후 카카오톡으로 서명 요청이 갈 거예요.';
+var GAS_URL_PATTERN = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/;
+var gasSubmitBox = $('gas-submit'), btnGasSubmit = $('btn-gas-submit'), gasStatus = $('gas-status');
+var gasSending = false, gasSent = false;
+
+function isGasConfigured(){ return GAS_URL_PATTERN.test(String(GAS_SUBMIT_URL || '').trim()); }
+function setGasStatus(kind, text){
+  gasStatus.className = 'status' + (kind ? ' ' + kind : '');
+  gasStatus.textContent = text || '';
+}
+function syncGasUi(){
+  var ready = isGasConfigured();
+  gasSubmitBox.hidden = !ready;
+  if (!ready) return;
+  if (gasSending) {
+    btnGasSubmit.disabled = true;
+    btnGasSubmit.textContent = '제출하는 중…';
+  } else if (gasSent) {
+    btnGasSubmit.disabled = true;
+    btnGasSubmit.textContent = '제출됨 ✓';
+  } else {
+    btnGasSubmit.disabled = false;
+    btnGasSubmit.textContent = '🚀 bsen.loan으로 바로 제출';
+  }
+}
+/* 입력값이 바뀌어 PDF를 버리면 제출 상태도 처음으로 되돌린다 (제출 중일 때는 유지) */
+function resetGasSubmit(){
+  if (gasSending) return;
+  if (gasSent) { gasSent = false; setGasStatus('', ''); }
+  syncGasUi();
+}
+function bytesToBase64(bytes){
+  var chunk = 0x8000, parts = [];
+  for (var i = 0; i < bytes.length; i += chunk) {
+    parts.push(String.fromCharCode.apply(null, bytes.subarray(i, i + chunk)));
+  }
+  return btoa(parts.join(''));
+}
+/* 전송 JSON — 주민등록번호 13자리(v.rrn)는 절대 넣지 않는다(이미 PDF 안에만 기입돼 있음) */
+function gasPayload(c, fileName, bytes){
+  var v = c.values, l = c.loan;
+  return {
+    v: 1,
+    source: 'bsen-loan',
+    fileName: fileName,
+    meta: {
+      name: v.name,
+      phone: v.phone,
+      birth: v.birth,
+      entity_type: v.entity_type,
+      business_name: v.business_name || '',
+      business_no: v.business_no || '',
+      date: l.date,
+      website: val('f-website')   /* 허니팟 — 사람에게는 숨겨 둔 칸. 봇이 채우면 서버가 무시해요. */
+    },
+    pdfBase64: bytesToBase64(bytes)
+  };
+}
+btnGasSubmit.addEventListener('click', async function(){
+  if (!isGasConfigured()) { setGasStatus('err', '제출 주소가 아직 설정되지 않았어요.'); return; }
+  if (gasSending || gasSent) return;
+  gasSending = true;
+  syncGasUi();
+  var c = collect();
+  if (!pdfBytes) {
+    setGasStatus('', '7쪽 PDF를 만드는 중…');
+    var made = await generatePdf();
+    if (!made || !pdfBytes) {
+      gasSending = false;
+      syncGasUi();
+      setGasStatus('err', 'PDF를 만들지 못해 제출하지 않았어요. 위 문구를 확인해 주세요.');
+      return;
+    }
+    c = collect();
+  }
+  setGasStatus('', 'bsen.loan@gmail.com으로 PDF를 제출하는 중… (잠깐만 걸려요)');
+  try {
+    var payload = gasPayload(c, pdfName, pdfBytes);
+    var res = await fetch(GAS_SUBMIT_URL.trim(), {
+      method: 'POST',
+      /* text/plain으로 보내야 브라우저 CORS preflight(OPTIONS)를 건너뛰고 Apps Script에 바로 닿아요 */
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+      redirect: 'follow'
+    });
+    var text = await res.text();
+    var data = null;
+    try { data = JSON.parse(text); } catch (_) {}
+    if (!res.ok || !data || data.ok !== true) {
+      var why = (data && data.message) ? data.message : ('서버 응답 오류 (' + res.status + ')');
+      gasSending = false;
+      syncGasUi();
+      setGasStatus('err', '제출하지 못했어요: ' + why + ' — 아래 「메일 앱 열기」로 보내 주세요.');
+      return;
+    }
+    gasSending = false;
+    gasSent = true;
+    syncGasUi();
+    setGasStatus('ok', data.message || GAS_SUCCESS_TEXT);
+  } catch (err) {
+    gasSending = false;
+    syncGasUi();
+    setGasStatus('err', '제출하지 못했어요 (네트워크 오류). 잠시 후 다시 시도하거나 아래 「메일 앱 열기」로 보내 주세요.');
+  }
+});
+
 function hideJsonPanel(){
   jsonPanel.hidden = true;
   currentJsonKind = '';
@@ -1122,6 +1255,9 @@ function hideJsonPanel(){
 
 function invalidatePdf(msg){
   if (pdfUrl) { try { URL.revokeObjectURL(pdfUrl); } catch (_) {} pdfUrl = null; }
+  pdfBytes = null;
+  pdfName = '';
+  resetGasSubmit();
   pdfResult.hidden = true;
   pdfDl.setAttribute('href', '#');
   if (msg) { pdfStatus.className = 'status'; pdfStatus.textContent = msg; }
@@ -1477,7 +1613,7 @@ async function buildPdf(c){
   return { bytes: bytes, filled: filled };
 }
 
-btnPdf.addEventListener('click', async function(){
+async function generatePdf(){
   var c = collect();
   var v = c.values, l = c.loan;
   var plan = computePlan(c);
@@ -1494,7 +1630,7 @@ btnPdf.addEventListener('click', async function(){
   if (!isValidDate(l.date)) missing.push('작성일 (달력)');
   if (missing.length) {
     setPdfStatus('err', '빠진 항목이 있어요: ' + missing.join(', '));
-    return;
+    return false;
   }
   invalidatePdf('');
   btnPdf.disabled = true;
@@ -1509,7 +1645,11 @@ btnPdf.addEventListener('click', async function(){
     pdfDl.setAttribute('download', fname);
     pdfMeta.textContent = (res.bytes.length / 1048576).toFixed(2) + 'MB · 7쪽 · ' + res.filled + '칸 자동 기입 · 서명 4곳은 비어 있음';
     pdfResult.hidden = false;
+    /* 바로 제출 버튼이 PDF 바이트를 그대로 쓸 수 있게 보관 (입력값이 바뀌면 invalidatePdf에서 비움) */
+    pdfBytes = res.bytes;
+    pdfName = fname;
     setPdfStatus('ok', '7쪽 PDF가 완성됐어요. 아래 「PDF 저장 · 공유」를 누르세요.');
+    return true;
   } catch (e) {
     if (e && e.code === 'missing-glyph') {
       setPdfStatus('err', 'PDF에 넣을 수 없는 글자가 있어요: ' + e.chars.join(' ') + ' — 한글·영문·숫자로 바꿔 주세요.');
@@ -1518,10 +1658,12 @@ btnPdf.addEventListener('click', async function(){
     } else {
       setPdfStatus('err', 'PDF를 만들지 못했어요: ' + (e && e.message ? e.message : '알 수 없는 오류') + ' — 「JSON 파일 저장」으로 대신할 수 있어요.');
     }
+    return false;
   } finally {
     btnPdf.disabled = false;
   }
-});
+}
+btnPdf.addEventListener('click', function(){ generatePdf(); });
 
 /* ---------- JSON 보기 / 파일 저장 ---------- */
 function dataCheck(){
@@ -1584,6 +1726,10 @@ elDate.value = todayIso();
 elRelation.value = '본인';
 syncVisibility();
 update();
+syncGasUi();
+if (GAS_SUBMIT_URL && !isGasConfigured()) {
+  try { console.warn('GAS_SUBMIT_URL 형식이 올바르지 않아요 — https://script.google.com/macros/s/.../exec 주소여야 해요.'); } catch (_) {}
+}
 })();
 </script>
 </body>
